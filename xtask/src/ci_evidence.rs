@@ -453,6 +453,7 @@ const RECORDED: &[(&str, &str, &str)] = &[
     ("fba6c43", "36257696669", "1.85.0"),
     ("79f6ac5", "42077523488", "1.85.0"),
     ("a9b5c6a", "42772483068", "1.85.0"),
+    ("516723c", "43822895066", "1.100.0"),
 ];
 const PLATFORMS: [&str; 3] = ["linux", "macos", "windows"];
 const RECORDED_KINDS: [&str; 3] = ["REPORT", "TESTS", "SHA256SUMS"];
