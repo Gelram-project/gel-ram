@@ -259,15 +259,45 @@ pub fn check_platform_comparison(text: &str, file: &str) -> Result<(), String> {
         ("verify", "gel-ci-evidence-linux"),
         ("portable-build", "gel-ci-evidence-${{ matrix.os }}"),
     ] {
-        let uploads = rows.iter().any(|r| {
-            r.path.len() > 2
-                && r.path[0] == "jobs"
-                && r.path[1] == job
-                && r.path.last().is_some_and(|k| k == "uses")
-                && r.value.starts_with("actions/upload-artifact@")
-        });
-        if !uploads || !job_rows(job, "name").iter().any(|n| n == name) {
-            return bad(&format!("job {job} must upload its report as {name}"));
+        // The upload step is found by its `uses`; its own `with` must carry the
+        // name, a one-day retention, the refusal of an empty upload and
+        // `overwrite`, so that "Re-run failed jobs" can replace the report.
+        let step = rows
+            .iter()
+            .find(|r| {
+                r.path.len() == 5
+                    && r.path[0] == "jobs"
+                    && r.path[1] == job
+                    && r.path[2] == "steps"
+                    && r.path[4] == "uses"
+                    && r.value.starts_with("actions/upload-artifact@")
+            })
+            .map(|r| r.path[3].clone());
+        let Some(step) = step else {
+            return bad(&format!("job {job} must upload its report"));
+        };
+        let with = |key: &str| {
+            rows.iter()
+                .find(|r| {
+                    r.path.len() == 6
+                        && r.path[0] == "jobs"
+                        && r.path[1] == job
+                        && r.path[2] == "steps"
+                        && r.path[3] == step
+                        && r.path[4] == "with"
+                        && r.path[5] == key
+                })
+                .map(|r| scalar(&r.value).to_string())
+        };
+        for (key, want) in [
+            ("name", name),
+            ("retention-days", "1"),
+            ("if-no-files-found", "error"),
+            ("overwrite", "true"),
+        ] {
+            if with(key).as_deref() != Some(want) {
+                return bad(&format!("job {job}: the upload needs {key}: {want}"));
+            }
         }
     }
     let compare = "platform-compare";
@@ -289,18 +319,20 @@ pub fn check_platform_comparison(text: &str, file: &str) -> Result<(), String> {
     if rows.iter().any(|r| {
         r.path.len() > 2
             && r.path[0] == "jobs"
-            && r.path[1] == compare
+            && [compare, "verify", "portable-build"].contains(&r.path[1].as_str())
             && r.path
                 .last()
                 .is_some_and(|k| k == "if" || k == "continue-on-error")
     }) {
-        return bad("the job and its steps may not carry if or continue-on-error");
+        return bad("the three jobs and their steps may not carry if or continue-on-error");
     }
     let runs = job_rows(compare, "run");
-    if !runs
-        .iter()
-        .any(|r| r.contains("sha256sum -c SHA256SUMS.txt"))
-    {
+    if !runs.iter().any(|r| {
+        r.contains("sha256sum -c SHA256SUMS.txt")
+            && r.contains("for d in linux macos-latest windows-latest")
+            && r.contains("| wc -l)\" = 3")
+            && r.contains("|| exit 1")
+    }) {
         return bad("each report must be checked against its own SHA-256 list");
     }
     for (a, b) in [
@@ -313,10 +345,12 @@ pub fn check_platform_comparison(text: &str, file: &str) -> Result<(), String> {
             format!("gel-ci-evidence-{a}/REPORT.txt"),
             format!("gel-ci-evidence-{b}/REPORT.txt"),
         ];
-        if !runs
-            .iter()
-            .any(|r| r.contains("-- platform-diff ") && wanted.iter().all(|w| r.contains(w)))
-        {
+        if !runs.iter().any(|r| {
+            r.contains("-- platform-diff ")
+                && !r.contains("|| ")
+                && wanted.iter().all(|w| r.contains(w))
+                && wanted.windows(2).all(|w| r.find(&w[0]) < r.find(&w[1]))
+        }) {
             return bad(&format!("missing the strict comparison of {a} with {b}"));
         }
     }
@@ -337,25 +371,47 @@ mod tests {
     #[test]
     fn each_break_of_the_platform_comparison_is_refused() {
         // Sabotage: every mutant differs from the real workflow and must be
-        // refused, the unchanged text being the control that passes above.
-        let mutants: [(&str, &str, &str); 11] = [
-            ("job renamed", "  platform-compare:\n", "  platform-comparison:\n"),
-            ("needs only verify", "needs: [verify, portable-build]", "needs: [verify]"),
-            ("needs a third job", "needs: [verify, portable-build]", "needs: [verify, portable-build, cla]"),
-            ("no download", "actions/download-artifact@", "actions/cache@"),
-            ("continue-on-error", "    timeout-minutes: 20\n", "    timeout-minutes: 20\n    continue-on-error: true\n"),
-            ("condition", "    timeout-minutes: 20\n", "    timeout-minutes: 20\n    if: always()\n"),
-            ("Linux report not uploaded under its name", "name: gel-ci-evidence-linux", "name: gel-ci-evidence-other"),
-            ("matrix reports not named by system", "name: gel-ci-evidence-${{ matrix.os }}", "name: gel-ci-evidence-matrix"),
-            ("no checksum check", "sha256sum -c SHA256SUMS.txt", "true"),
-            ("macOS comparison dropped", "gel-ci-evidence-macos-latest/TESTS.txt", "gel-ci-evidence-linux/TESTS.txt"),
-            ("Linux comparison dropped", "-- platform-diff \"${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-linux/", "-- platform-diff \"${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-macos-latest/"),
+        // refused FOR ITS OWN REASON, the unchanged text being the control that
+        // passes above. A refusal by the parser or by another rule would not count.
+        const R: &str = "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-";
+        let swapped_from = format!("{R}linux/TESTS.txt\" \"{R}windows-latest/TESTS.txt");
+        let swapped_to = format!("{R}windows-latest/TESTS.txt\" \"{R}linux/TESTS.txt");
+        let harmless_from =
+            format!("{R}windows-latest/REPORT.txt\"\n      - name: Strict comparison, macOS");
+        let harmless_to = format!(
+            "{R}windows-latest/REPORT.txt\" || true\n      - name: Strict comparison, macOS"
+        );
+        let mutants: Vec<(&str, &str, &str, &str)> = vec![
+            ("job renamed", "  platform-compare:\n", "  platform-comparison:\n", "exactly verify and portable-build"),
+            ("needs only verify", "needs: [verify, portable-build]", "needs: [verify]", "exactly verify and portable-build"),
+            ("needs a third job", "needs: [verify, portable-build]", "needs: [verify, portable-build, cla]", "exactly verify and portable-build"),
+            ("no download", "actions/download-artifact@", "actions/cache@", "must download"),
+            ("continue-on-error", "    timeout-minutes: 20\n", "    timeout-minutes: 20\n    continue-on-error: true\n", "may not carry"),
+            ("condition", "    timeout-minutes: 20\n", "    timeout-minutes: 20\n    if: always()\n", "may not carry"),
+            ("condition on the Linux job", "    timeout-minutes: 40\n", "    timeout-minutes: 40\n    if: always()\n", "may not carry"),
+            ("continue-on-error on the portable job", "    runs-on: ${{ matrix.os }}\n", "    runs-on: ${{ matrix.os }}\n    continue-on-error: true\n", "may not carry"),
+            ("Linux report not uploaded under its name", "name: gel-ci-evidence-linux", "name: gel-ci-evidence-other", "needs name: gel-ci-evidence-linux"),
+            ("matrix reports not named by system", "name: gel-ci-evidence-${{ matrix.os }}", "name: gel-ci-evidence-matrix", "needs name: gel-ci-evidence-${{ matrix.os }}"),
+            ("report kept 30 days", "retention-days: 1\n", "retention-days: 30\n", "needs retention-days: 1"),
+            ("empty upload allowed", "if-no-files-found: error", "if-no-files-found: warn", "needs if-no-files-found: error"),
+            ("no overwrite, a re-run fails", "          overwrite: true\n", "", "needs overwrite: true"),
+            ("no checksum check", "sha256sum -c SHA256SUMS.txt", "true", "its own SHA-256 list"),
+            ("checksum loop shrunk to one platform", "for d in linux macos-latest windows-latest", "for d in linux", "its own SHA-256 list"),
+            ("macOS comparison dropped", "gel-ci-evidence-macos-latest/TESTS.txt", "gel-ci-evidence-linux/TESTS.txt", "of macos-latest with windows-latest"),
+            ("Linux comparison dropped", "-- platform-diff \"${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-linux/", "-- platform-diff \"${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-macos-latest/", "of linux with windows-latest"),
+            ("Linux comparison with the arguments swapped", &swapped_from, &swapped_to, "of linux with windows-latest"),
+            ("Linux comparison made harmless", &harmless_from, &harmless_to, "of linux with windows-latest"),
         ];
-        for (what, from, to) in mutants {
+        assert_eq!(mutants.len(), 19);
+        for (what, from, to, reason) in mutants {
             assert!(CI.contains(from), "{what}: pattern not in the workflow");
             let mutant = CI.replacen(from, to, 1);
             assert_ne!(mutant, CI, "{what}: mutant not applied");
-            assert!(check_platform_comparison(&mutant, FILE).is_err(), "{what}");
+            let refused = check_platform_comparison(&mutant, FILE).unwrap_err();
+            assert!(
+                refused.contains(reason),
+                "{what}: refused for another reason: {refused}"
+            );
         }
         // Removing the upload from either platform job must be refused: the
         // first occurrence is the Linux job, the second the macOS and Windows job.
@@ -370,9 +426,10 @@ mod tests {
                 at.."actions/upload-artifact@".len() + at,
                 "actions/cache-no-upload@",
             );
+            let refused = check_platform_comparison(&mutant, FILE).unwrap_err();
             assert!(
-                check_platform_comparison(&mutant, FILE).is_err(),
-                "upload at {at}"
+                refused.contains("must upload its report"),
+                "upload at {at}: {refused}"
             );
         }
     }

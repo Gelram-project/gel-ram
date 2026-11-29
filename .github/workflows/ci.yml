@@ -66,6 +66,7 @@ jobs:
           path: ${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 1
+          overwrite: true
 
   portable-build:
     # Keep this job ID stable for existing required-check configurations.
@@ -113,6 +114,7 @@ jobs:
           path: ${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 1
+          overwrite: true
       - name: Independent byte, numeric and ranking audit
         run: cargo run --locked --offline --release -p gel-cli --example data_integrity -- "${{ runner.temp }}/gel-data-integrity-${{ github.run_id }}-${{ github.run_attempt }}"
 
