@@ -57,8 +57,16 @@ jobs:
           sudo mount -t tmpfs -o "size=1m,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$full"
           trap 'sudo umount "$full"' EXIT
           cargo run --locked --offline --release -p gel-source --example full_disk_publication -- "$full"
-      - name: Generate scoped sanitized evidence (no artifact upload)
+      - name: Generate scoped sanitized evidence
         run: cargo run --locked --offline -p xtask -- ci-evidence "${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Upload the sanitized reports for the platform comparison (one day)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: gel-ci-evidence-linux
+          path: ${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
 
   portable-build:
     # Keep this job ID stable for existing required-check configurations.
@@ -97,7 +105,40 @@ jobs:
         run: cargo run --locked --offline --release -p gel-source --example collection_recheck -- docs/evidence-collection/r1
       - name: Workspace documentation tests
         run: cargo test --locked --offline --workspace --doc
-      - name: Generate scoped sanitized evidence (no artifact upload)
+      - name: Generate scoped sanitized evidence
         run: cargo run --locked --offline -p xtask -- ci-evidence "${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Upload the sanitized reports for the platform comparison (one day)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: gel-ci-evidence-${{ matrix.os }}
+          path: ${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
       - name: Independent byte, numeric and ranking audit
         run: cargo run --locked --offline --release -p gel-cli --example data_integrity -- "${{ runner.temp }}/gel-data-integrity-${{ github.run_id }}-${{ github.run_attempt }}"
+
+  platform-compare:
+    # A job of its own: a failure here never hides the failure of a platform job.
+    # It compares the sanitized reports of this very run, nothing is published.
+    needs: [verify, portable-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.100.0 --profile minimal
+      - run: rustup default 1.100.0
+      - run: cargo fetch --locked
+      - name: Download the sanitized reports of the three platforms of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: gel-ci-evidence-*
+          path: ${{ runner.temp }}/gel-ci-reports
+      - name: Require exactly three reports and check each against its own SHA-256 list
+        run: test "$(ls "${{ runner.temp }}/gel-ci-reports" | wc -l)" = 3 && for d in linux macos-latest windows-latest; do (cd "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-$d" && sha256sum -c SHA256SUMS.txt) || exit 1; done
+      - name: Strict comparison, Linux with Windows (same commit, tests and declared exclusions)
+        run: cargo run --locked --offline -p xtask -- platform-diff "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-linux/TESTS.txt" "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-windows-latest/TESTS.txt" "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-linux/REPORT.txt" "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-windows-latest/REPORT.txt"
+      - name: Strict comparison, macOS with Windows (same commit, tests and declared exclusions)
+        run: cargo run --locked --offline -p xtask -- platform-diff "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-macos-latest/TESTS.txt" "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-windows-latest/TESTS.txt" "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-macos-latest/REPORT.txt" "${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-windows-latest/REPORT.txt"
