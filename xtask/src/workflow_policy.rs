@@ -234,12 +234,148 @@ pub fn check(text: &str, file: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Invariant PLATFORM_COMPARISON_WIRED: the CI workflow compares, inside its own
+/// run, the sanitized reports of Linux, macOS and Windows. Each platform job
+/// uploads its report under a fixed name, `platform-compare` needs both job
+/// groups, checks the reports against their own SHA-256 lists and runs the
+/// strict `platform-diff` for Linux with Windows and macOS with Windows; the
+/// job can neither be skipped by a condition nor made to pass by
+/// `continue-on-error`. The text of the workflow is checked, not its execution.
+pub fn check_platform_comparison(text: &str, file: &str) -> Result<(), String> {
+    let rows = rows(text).map_err(|e| format!("{file}: {e}"))?;
+    let job_rows = |job: &str, key: &str| -> Vec<String> {
+        rows.iter()
+            .filter(|r| {
+                r.path.len() > 2
+                    && r.path[0] == "jobs"
+                    && r.path[1] == job
+                    && r.path.last().is_some_and(|k| k == key)
+            })
+            .map(|r| scalar(&r.value).to_string())
+            .collect()
+    };
+    let bad = |what: &str| Err(format!("{file}: platform comparison: {what}"));
+    for (job, name) in [
+        ("verify", "gel-ci-evidence-linux"),
+        ("portable-build", "gel-ci-evidence-${{ matrix.os }}"),
+    ] {
+        let uploads = rows.iter().any(|r| {
+            r.path.len() > 2
+                && r.path[0] == "jobs"
+                && r.path[1] == job
+                && r.path.last().is_some_and(|k| k == "uses")
+                && r.value.starts_with("actions/upload-artifact@")
+        });
+        if !uploads || !job_rows(job, "name").iter().any(|n| n == name) {
+            return bad(&format!("job {job} must upload its report as {name}"));
+        }
+    }
+    let compare = "platform-compare";
+    let needs = job_rows(compare, "needs").join(",");
+    let needed: Vec<&str> = needs
+        .trim_matches(['[', ']'])
+        .split(',')
+        .map(str::trim)
+        .collect();
+    if needed.len() != 2 || !needed.contains(&"verify") || !needed.contains(&"portable-build") {
+        return bad("the job must need exactly verify and portable-build");
+    }
+    if !job_rows(compare, "uses")
+        .iter()
+        .any(|u| u.starts_with("actions/download-artifact@"))
+    {
+        return bad("the job must download the reports");
+    }
+    if rows.iter().any(|r| {
+        r.path.len() > 2
+            && r.path[0] == "jobs"
+            && r.path[1] == compare
+            && r.path
+                .last()
+                .is_some_and(|k| k == "if" || k == "continue-on-error")
+    }) {
+        return bad("the job and its steps may not carry if or continue-on-error");
+    }
+    let runs = job_rows(compare, "run");
+    if !runs
+        .iter()
+        .any(|r| r.contains("sha256sum -c SHA256SUMS.txt"))
+    {
+        return bad("each report must be checked against its own SHA-256 list");
+    }
+    for (a, b) in [
+        ("linux", "windows-latest"),
+        ("macos-latest", "windows-latest"),
+    ] {
+        let wanted = [
+            format!("gel-ci-evidence-{a}/TESTS.txt"),
+            format!("gel-ci-evidence-{b}/TESTS.txt"),
+            format!("gel-ci-evidence-{a}/REPORT.txt"),
+            format!("gel-ci-evidence-{b}/REPORT.txt"),
+        ];
+        if !runs
+            .iter()
+            .any(|r| r.contains("-- platform-diff ") && wanted.iter().all(|w| r.contains(w)))
+        {
+            return bad(&format!("missing the strict comparison of {a} with {b}"));
+        }
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     const SIMPLE: &str = "name: check\non:\n  push:\npermissions:\n  contents: read\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n";
     const BINARY: &str = "name: binaries\non:\n  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  release:\n    if: github.event_name == 'workflow_dispatch'\n    permissions:\n      contents: read\n      id-token: write\n      attestations: write\n    steps:\n      - run: echo ok\n";
     const FILE: &str = ".github/workflows/ci.yml";
+    const CI: &str = include_str!("../../.github/workflows/ci.yml");
+    #[test]
+    fn the_platform_comparison_is_wired_in_the_real_workflow() {
+        check_platform_comparison(CI, FILE).unwrap();
+    }
+    #[test]
+    fn each_break_of_the_platform_comparison_is_refused() {
+        // Sabotage: every mutant differs from the real workflow and must be
+        // refused, the unchanged text being the control that passes above.
+        let mutants: [(&str, &str, &str); 11] = [
+            ("job renamed", "  platform-compare:\n", "  platform-comparison:\n"),
+            ("needs only verify", "needs: [verify, portable-build]", "needs: [verify]"),
+            ("needs a third job", "needs: [verify, portable-build]", "needs: [verify, portable-build, cla]"),
+            ("no download", "actions/download-artifact@", "actions/cache@"),
+            ("continue-on-error", "    timeout-minutes: 20\n", "    timeout-minutes: 20\n    continue-on-error: true\n"),
+            ("condition", "    timeout-minutes: 20\n", "    timeout-minutes: 20\n    if: always()\n"),
+            ("Linux report not uploaded under its name", "name: gel-ci-evidence-linux", "name: gel-ci-evidence-other"),
+            ("matrix reports not named by system", "name: gel-ci-evidence-${{ matrix.os }}", "name: gel-ci-evidence-matrix"),
+            ("no checksum check", "sha256sum -c SHA256SUMS.txt", "true"),
+            ("macOS comparison dropped", "gel-ci-evidence-macos-latest/TESTS.txt", "gel-ci-evidence-linux/TESTS.txt"),
+            ("Linux comparison dropped", "-- platform-diff \"${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-linux/", "-- platform-diff \"${{ runner.temp }}/gel-ci-reports/gel-ci-evidence-macos-latest/"),
+        ];
+        for (what, from, to) in mutants {
+            assert!(CI.contains(from), "{what}: pattern not in the workflow");
+            let mutant = CI.replacen(from, to, 1);
+            assert_ne!(mutant, CI, "{what}: mutant not applied");
+            assert!(check_platform_comparison(&mutant, FILE).is_err(), "{what}");
+        }
+        // Removing the upload from either platform job must be refused: the
+        // first occurrence is the Linux job, the second the macOS and Windows job.
+        let uploads: Vec<usize> = CI
+            .match_indices("actions/upload-artifact@")
+            .map(|(i, _)| i)
+            .collect();
+        assert_eq!(uploads.len(), 2, "one upload in each platform job");
+        for at in uploads {
+            let mut mutant = CI.to_string();
+            mutant.replace_range(
+                at.."actions/upload-artifact@".len() + at,
+                "actions/cache-no-upload@",
+            );
+            assert!(
+                check_platform_comparison(&mutant, FILE).is_err(),
+                "upload at {at}"
+            );
+        }
+    }
     #[test]
     fn all_current_workflows_meet_policy() {
         for (name, text) in [

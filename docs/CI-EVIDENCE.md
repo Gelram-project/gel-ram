@@ -139,11 +139,14 @@ in release; this helper does not replace them with fixtures in production CI.
 
 This command never uploads anything. CI prints the sanitized projection between
 `CI_EVIDENCE_REPORT_BEGIN` and `CI_EVIDENCE_REPORT_END`; the local package remains
-available for a separately reviewed publication. No upload-artifact action,
-paid runner, cache or storage purchase is enabled by this change. Therefore a
-downloadable Actions artifact is still **NOT_ENABLED**, not falsely marked
-complete. Logs have platform retention limits; archive reviewed evidence before
-expiry when producing a release.
+available for a separately reviewed publication. The workflow itself hands the
+three reports of one run to its `platform-compare` job as Actions artifacts that
+live for one day (`retention-days: 1`) and are not a publication: the job checks
+each report against its own SHA-256 list and runs the strict `platform-diff` of
+Linux with Windows and of macOS with Windows. No paid runner, cache or storage
+purchase is enabled; a downloadable artifact kept for release evidence is still
+**NOT_ENABLED**, not falsely marked complete. Logs have platform retention
+limits; archive reviewed evidence before expiry when producing a release.
 
 ## Additional audit regression
 

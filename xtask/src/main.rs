@@ -879,6 +879,9 @@ fn ci_policy() -> Result<(), String> {
         );
         let text = fs::read_to_string(path).map_err(|e| format!("{file}: {e}"))?;
         workflow_policy::check(&text, &file)?;
+        if file == ".github/workflows/ci.yml" {
+            workflow_policy::check_platform_comparison(&text, &file)?;
+        }
     }
     println!("CI_POLICY_GATE=PASS workflows={}", workflows.len());
     Ok(())
