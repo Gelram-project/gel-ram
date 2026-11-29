@@ -59,6 +59,8 @@ jobs:
           cargo run --locked --offline --release -p gel-source --example full_disk_publication -- "$full"
       - name: Generate scoped sanitized evidence
         run: cargo run --locked --offline -p xtask -- ci-evidence "${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: TEMPORARY red demonstration, reverted by the next commit
+        run: d="${{ runner.temp }}/gel-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}" && printf "workspace-debug\tprobe::only_on_linux\n" >> "$d/TESTS.txt" && (cd "$d" && sha256sum REPORT.txt TESTS.txt > SHA256SUMS.txt)
       - name: Upload the sanitized reports for the platform comparison (one day)
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
