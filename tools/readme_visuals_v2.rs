@@ -285,8 +285,8 @@ fn hero(f: &Facts, _p: Palette, motion: bool) -> String {
     block(&mut s, 360.0, 473.0, 358.0, 49.0, 15.0, "blue", p);
     let image = base64(include_bytes!("../media/brand/gel-ram-logo.jpg"));
     // A circular viewport removes only the uniform avatar corners, never the mark.
-    s.push_str("<defs><clipPath id=\"brand-viewport\"><circle cx=\"360\" cy=\"290\" r=\"183\"/></clipPath></defs><g class=\"float-a\">");
-    writeln!(s,"<image x=\"176\" y=\"106\" width=\"368\" height=\"368\" clip-path=\"url(#brand-viewport)\" xlink:href=\"data:image/jpeg;base64,{image}\"/></g>").unwrap();
+    s.push_str("<defs><clipPath id=\"brand-viewport\"><circle cx=\"360\" cy=\"302\" r=\"173\"/></clipPath></defs><g class=\"float-a\">");
+    writeln!(s,"<image x=\"186\" y=\"128\" width=\"348\" height=\"348\" clip-path=\"url(#brand-viewport)\" xlink:href=\"data:image/jpeg;base64,{image}\"/></g>").unwrap();
     ring(&mut s, 360.0, 380.0, 250.0, 70.0, -9.0, p.cyan, false);
     ring(&mut s, 360.0, 433.0, 211.0, 43.0, 0.0, p.blue, false);
     route(

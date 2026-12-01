@@ -563,19 +563,19 @@ const REVIEWED_ASSETS: &[(&str, &str)] = &[
     ),
     (
         "media/presentation/v2/hero-light.svg",
-        "957f17dc76810d92efe3888b12969c0438e866a9ff8b2afdaa7b8355b9ce1b8a",
+        "f8f4cc78b3e911512ed9a8bf72070edcaa8bcdccaa32dd2f17a371da303156d5",
     ),
     (
         "media/presentation/v2/hero-dark.svg",
-        "957f17dc76810d92efe3888b12969c0438e866a9ff8b2afdaa7b8355b9ce1b8a",
+        "f8f4cc78b3e911512ed9a8bf72070edcaa8bcdccaa32dd2f17a371da303156d5",
     ),
     (
         "media/presentation/v2/hero-still-light.svg",
-        "20522513d506579f3f9591eff9b38f98a0ac598f00061b622e2b39401d9d5e32",
+        "8464cf334c274f2b6c15528b6f8dcc4881c25f11f18da100ad79755dd8bdc60e",
     ),
     (
         "media/presentation/v2/hero-still-dark.svg",
-        "20522513d506579f3f9591eff9b38f98a0ac598f00061b622e2b39401d9d5e32",
+        "8464cf334c274f2b6c15528b6f8dcc4881c25f11f18da100ad79755dd8bdc60e",
     ),
     (
         "media/presentation/v2/q8-light.svg",
