@@ -2,6 +2,8 @@
 // Required Notice: Copyright (C) 2026 RR — GEL RAM Project (gelram.licensing@gmail.com)
 //! Generate a script-free README presentation. Existing recordings are never rewritten.
 #![forbid(unsafe_code)]
+mod readme_v2;
+mod readme_visuals_v2;
 use std::{fs, io::Write, path::Path, process::Command};
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 /// The release whose sources the page links to and checks out.
@@ -10111,8 +10113,17 @@ fn check_page(text: &str) -> Result<()> {
     Ok(())
 }
 fn run() -> Result<()> {
-    if std::env::args().len() != 1 {
-        return Err("run the builder without arguments from the repository root".into());
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["--write-v2"] {
+        return readme_v2::run(true);
+    }
+    if !args.is_empty() {
+        return Err(
+            "run without arguments to check, or --write-v2 to rebuild the V2 edition".into(),
+        );
+    }
+    if Path::new("README-CLASSIC.md").try_exists()? {
+        return readme_v2::run(false);
     }
     let media = check_media()?;
     let immutable = [
@@ -10138,7 +10149,7 @@ fn run() -> Result<()> {
     if before.contains("<!-- GEL_MULTIMEDIA_PRESENTATION_V1 -->") {
         // Every differing file is named, so a change in a source shows which picture it moves.
         let mut differ = Vec::new();
-        if !before.starts_with(&native_intro()) {
+        if before != native_intro() {
             differ.push("README.md".to_string());
         }
         if fs::read_to_string("docs/README-PRESENTATION.md")?

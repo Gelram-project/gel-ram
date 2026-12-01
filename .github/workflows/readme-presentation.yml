@@ -21,7 +21,7 @@ jobs:
       - name: Test source and verify the existing presentation
         run: |
           set -euo pipefail
-          rustfmt +1.100.0 --edition 2021 --check tools/readme_presentation.rs
+          rustfmt +1.100.0 --edition 2021 --check tools/readme_presentation.rs tools/readme_v2.rs tools/readme_visuals_v2.rs
           rustc +1.100.0 --edition 2021 -D warnings --test tools/readme_presentation.rs -o "$RUNNER_TEMP/presentation-tests"
           "$RUNNER_TEMP/presentation-tests"
           rustc +1.100.0 --edition 2021 -D warnings tools/readme_presentation.rs -o "$RUNNER_TEMP/presentation-check"

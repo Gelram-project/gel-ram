@@ -85,9 +85,9 @@ checks them; a report altered, a platform file missing or an unlisted file fails
 it. They are sanitized reports of hosted CI runs of one revision each; hosted CI
 is not an independent second host.
 
-A single job cannot see a test that another platform never compiled, so the
-per-job check alone cannot find an undeclared platform-only test, and no CI job
-compares two platforms. A unit test of xtask therefore reads the workspace's Rust
+A single platform job cannot see a test that another platform never compiled,
+so the per-job check alone cannot find an undeclared platform-only test. A unit
+test of xtask therefore reads the workspace's Rust
 sources on every platform: a test under a platform `cfg`, on the test, on an
 enclosing module or at the head of its file, must be declared with that
 condition, and a declared test must stand under it. So a platform-only test is
@@ -95,8 +95,11 @@ found when it is added. It reads source text only: it does not see a test made b
 a macro, a platform-only block inside a test that runs everywhere, or a check of
 the platform at run time, and it says nothing about what ran.
 
-The comparison of two platforms runs when a revision is recorded, and
-`verify` repeats it over the recorded reports. Compare two
+The workflow's separate `platform-compare` job compares the Linux and Windows
+reports, and the macOS and Windows reports, from the same workflow run. It
+checks each report package against its SHA-256 list before comparing the
+projected test lists. The same comparison also runs when a revision is
+recorded, and `verify` repeats it over the retained reports. Compare two
 reports' test lists (for example the TESTS.txt of a Linux and a Windows run
 of the same commit, or the same lines printed in their CI logs):
 

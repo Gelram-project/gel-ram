@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="890" viewBox="0 0 720 890" role="img" aria-labelledby="title desc">
+<title id="title">Evidence has a boundary.</title>
+<desc id="desc">Recorded evidence: 48 of 48 exact-view checks; 179 format mutants in the committed matrix; 72 process-wide memory samples across 8 operations, on one host. These are separate datasets, not a combined score or live status.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="888" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">05 / EVIDENCE AT A GLANCE</text>
+<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">Evidence has a boundary.</text>
+<rect x="40" y="165" width="640" height="180" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
+<text x="64" y="231" font-size="54" fill="#007e70" font-weight="750">48/48</text>
+<text x="280" y="220" font-size="28" fill="#007e70" font-weight="700">Q8 RUNS</text>
+<text x="280" y="270" font-size="28" fill="#122a38" font-weight="500">Bit-for-bit equality</text>
+<text x="280" y="311" font-size="26" fill="#405c6c" font-weight="500">Meaning was not measured</text>
+<path class="flow" d="M64 276H230" stroke="#007e70" stroke-width="3"/>
+<rect x="40" y="372" width="640" height="180" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
+<text x="64" y="438" font-size="54" fill="#116bb0" font-weight="750">179</text>
+<text x="280" y="427" font-size="28" fill="#116bb0" font-weight="700">FORMAT MUTANTS</text>
+<text x="280" y="477" font-size="28" fill="#122a38" font-weight="500">Every recorded case checked</text>
+<text x="280" y="518" font-size="26" fill="#405c6c" font-weight="500">A finite set of mutations</text>
+<path class="flow" d="M64 483H230" stroke="#116bb0" stroke-width="3"/>
+<rect x="40" y="579" width="640" height="180" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
+<text x="64" y="645" font-size="54" fill="#8d5800" font-weight="750">72</text>
+<text x="280" y="634" font-size="28" fill="#8d5800" font-weight="700">MEMORY SAMPLES</text>
+<text x="280" y="684" font-size="28" fill="#122a38" font-weight="500">Process-wide, one host</text>
+<text x="280" y="725" font-size="26" fill="#405c6c" font-weight="500">Untimed measurements</text>
+<path class="flow" d="M64 690H230" stroke="#8d5800" stroke-width="3"/>
+<text x="360" y="831" text-anchor="middle" font-size="30" fill="#122a38" font-weight="600">Separate datasets. Explicit limits.</text>
+<text x="360" y="871" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Recorded evidence, not live status.</text>
+</svg>

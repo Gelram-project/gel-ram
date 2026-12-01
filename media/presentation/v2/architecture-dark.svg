@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="965" viewBox="0 0 720 965" role="img" aria-labelledby="title desc">
+<title id="title">Seven parts of the memory core.</title>
+<desc id="desc">Seven documented memory-core parts. Arrows mean dependency to dependent, and are read from Cargo.toml. gel-orb to gel-store. gel-orb to gel-reader. gel-orb to gel-structural. gel-orb to gel-history. gel-structural to gel-history. Only dependencies among these seven parts are drawn. Shared gel-core and gel-kernel helpers are outside this diagram.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}.flow{animation:travel 4s linear infinite}.spark{animation:glow 3s ease-in-out infinite}.orbit{transform-origin:360px 350px;animation:orbit 24s linear infinite}@keyframes travel{to{stroke-dashoffset:-80}}@keyframes glow{0%,100%{fill-opacity:.65}50%{fill-opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.flow,.spark,.orbit{animation:none!important}}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#51e1c4"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13222d"/><stop offset="1" stop-color="#0b141c"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="963" rx="28" fill="url(#wash)" stroke="#314c5e" stroke-width="2"/><path d="M40 27H94" stroke="#51e1c4" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="66" font-size="26" fill="#b5c7d3" font-weight="600">04 / CORE MAP</text>
+<text x="40" y="122" font-size="40" fill="#f2f8fb" font-weight="750">Seven parts, real links.</text>
+<path class="flow" d="M360 275V310H190V343" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<path class="flow" d="M360 275V310H530V343" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<path class="flow" d="M210 222H22V578H33" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<path class="flow" d="M510 222H698V578H687" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<path class="flow" d="M340 578H373" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="210" y="170" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="228" y="214" font-size="28" fill="#51e1c4" font-weight="700">gel-orb</text>
+<text x="228" y="253" font-size="28" fill="#f2f8fb" font-weight="500">128-byte bit record</text>
+<rect x="40" y="350" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="58" y="394" font-size="28" fill="#81c7ff" font-weight="700">gel-store</text>
+<text x="58" y="433" font-size="28" fill="#f2f8fb" font-weight="500">Checked storage</text>
+<rect x="380" y="350" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="398" y="394" font-size="28" fill="#81c7ff" font-weight="700">gel-reader</text>
+<text x="398" y="433" font-size="28" fill="#f2f8fb" font-weight="500">Exact scoring</text>
+<rect x="40" y="525" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="58" y="569" font-size="28" fill="#51e1c4" font-weight="700">gel-structural</text>
+<text x="58" y="608" font-size="28" fill="#f2f8fb" font-weight="500">XOR reconstruction</text>
+<rect x="380" y="525" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="398" y="569" font-size="28" fill="#51e1c4" font-weight="700">gel-history</text>
+<text x="398" y="608" font-size="28" fill="#f2f8fb" font-weight="500">Record history</text>
+<text x="360" y="682" text-anchor="middle" font-size="28" fill="#b5c7d3" font-weight="500">Arrow: dependency → dependent</text>
+<path d="M40 720H680" stroke="#314c5e" stroke-width="2"/>
+<text x="40" y="764" font-size="28" fill="#b5c7d3" font-weight="600">No links to the other five in this map</text>
+<rect x="40" y="793" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="58" y="837" font-size="28" fill="#ffd17c" font-weight="700">gel-phase-quad</text>
+<text x="58" y="876" font-size="28" fill="#f2f8fb" font-weight="500">One Q8, four views</text>
+<rect x="380" y="793" width="300" height="105" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="398" y="837" font-size="28" fill="#ffd17c" font-weight="700">gel-physics</text>
+<text x="398" y="876" font-size="28" fill="#f2f8fb" font-weight="500">RAM measurements</text>
+<text x="360" y="939" text-anchor="middle" font-size="26" fill="#b5c7d3" font-weight="500">Shared gel-core / gel-kernel helpers omitted.</text>
+</svg>
