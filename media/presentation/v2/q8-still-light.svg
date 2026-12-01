@@ -1,34 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
-<title id="title">One record. Four equivalent views.</title>
-<desc id="desc">One Q8 record contains 1,024 value bytes and 128 mask bytes: 1,152 bytes in total. Four views access the same record in fixed arrangements. They are not independent memories and do not imply a speedup.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
-<rect x="1" y="1" width="718" height="898" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
-<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">01 / RECORD LAYOUT</text>
-<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">One record, four views.</text>
-<rect x="40" y="160" width="640" height="224" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="64" y="215" font-size="28" fill="#405c6c" font-weight="600">ONE SHARED Q8 RECORD</text>
-<text x="64" y="276" font-size="52" fill="#122a38" font-weight="750">1,152 bytes</text>
-<rect x="64" y="305" width="526.222" height="22" rx="5" fill="#007e70"/><rect x="590.222" y="305" width="65.778" height="22" rx="5" fill="#116bb0"/>
-<text x="64" y="365" font-size="28" fill="#007e70" font-weight="650">1,024 values</text>
-<text x="390" y="365" font-size="28" fill="#116bb0" font-weight="650">128 mask bytes</text>
-<path class="flow" d="M360 384V428H195V464" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M360 428H525V464" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M360 428V648H195V684" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M360 648H525V684" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<rect x="40" y="470" width="300" height="112" rx="20" fill="#e3eff2" stroke="#bdced6" stroke-width="2"/>
-<text x="190" y="514" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="600">VIEW 1</text>
-<text x="190" y="556" text-anchor="middle" font-size="32" fill="#122a38" font-weight="700">Same values</text>
-<rect x="380" y="470" width="300" height="112" rx="20" fill="#e3eff2" stroke="#bdced6" stroke-width="2"/>
-<text x="530" y="514" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="600">VIEW 2</text>
-<text x="530" y="556" text-anchor="middle" font-size="32" fill="#122a38" font-weight="700">Same values</text>
-<rect x="40" y="690" width="300" height="112" rx="20" fill="#e3eff2" stroke="#bdced6" stroke-width="2"/>
-<text x="190" y="734" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="600">VIEW 3</text>
-<text x="190" y="776" text-anchor="middle" font-size="32" fill="#122a38" font-weight="700">Same values</text>
-<rect x="380" y="690" width="300" height="112" rx="20" fill="#e3eff2" stroke="#bdced6" stroke-width="2"/>
-<text x="530" y="734" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="600">VIEW 4</text>
-<text x="530" y="776" text-anchor="middle" font-size="32" fill="#122a38" font-weight="700">Same values</text>
-<rect x="230" y="594" width="260" height="44" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="360" y="625" text-anchor="middle" font-size="28" fill="#007e70" font-weight="650">No extra copies</text>
-<text x="360" y="860" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Equivalent views do not imply a speedup.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="title desc">
+<title id="title">One record. Four views.</title>
+<desc id="desc">One shared Q8 record holds 1024 value bytes and 128 mask bytes, totaling 1152 bytes. Four lenses illustrate equivalent read views, not four stored memories or parallel processors. The illustration does not demonstrate a speedup. Animation and geometry are illustrative, not execution time or physical memory layout.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:9 15;stroke-linecap:round}.thin{stroke-linecap:round}.grid{stroke-linecap:round;fill:none}.spark{fill-opacity:.8}</style>
+<defs><linearGradient id="background" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f0f6ff"/></linearGradient>
+<linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0e9ff"/><stop offset=".34" stop-color="#55baff"/><stop offset="1" stop-color="#0755b2"/></linearGradient><linearGradient id="blue-left"><stop stop-color="#0c356b"/><stop offset=".6" stop-color="#187bd2"/><stop offset="1" stop-color="#2aa9f7"/></linearGradient><linearGradient id="blue-right"><stop stop-color="#0c62b4"/><stop offset="1" stop-color="#031f4a"/></linearGradient><linearGradient id="silver-top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#ccd9eb"/><stop offset=".57" stop-color="#f5faff"/><stop offset="1" stop-color="#647d9d"/></linearGradient><linearGradient id="silver-left"><stop stop-color="#415a77"/><stop offset=".7" stop-color="#aabed6"/><stop offset="1" stop-color="#e1eaf4"/></linearGradient><linearGradient id="silver-right"><stop stop-color="#8099b8"/><stop offset="1" stop-color="#344c6b"/></linearGradient><linearGradient id="red-top"><stop stop-color="#ffd1de"/><stop offset="1" stop-color="#d52c60"/></linearGradient><linearGradient id="red-left"><stop stop-color="#701737"/><stop offset="1" stop-color="#de527b"/></linearGradient><linearGradient id="red-right"><stop stop-color="#b32951"/><stop offset="1" stop-color="#55112e"/></linearGradient><radialGradient id="light"><stop stop-color="#52bfff" stop-opacity=".6"/><stop offset="1" stop-color="#208fff" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#43baff" stop-opacity=".4"/><stop offset="1" stop-color="#43baff" stop-opacity="0"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#1478a7"/></marker><clipPath id="canvas"><rect x="1" y="1" width="718" height="558" rx="28"/></clipPath></defs>
+<rect x="1" y="1" width="718" height="558" rx="28" fill="url(#background)" stroke="#bdd0e9"/><g clip-path="url(#canvas)">
+<ellipse class="beam" cx="360" cy="470" rx="340" ry="145" fill="url(#light)" opacity=".22"/>
+<path class="grid" d="M35.0 320.0L-490.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M100.0 320.0L-320.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M165.0 320.0L-150.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M230.0 320.0L20.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M295.0 320.0L190.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M360.0 320.0L360.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M425.0 320.0L530.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M490.0 320.0L700.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M555.0 320.0L870.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M620.0 320.0L1040.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M685.0 320.0L1210.0 560.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M30 370.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 409.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 448.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 487.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 526.0H690" stroke="#bdd0e9" opacity=".18"/>
+<text x="38.00" y="61.00" font-size="38" fill="#102b4b" font-weight="750">One record. Four views.</text>
+<text x="40.00" y="99.00" font-size="22" fill="#456180" font-weight="600">1,024 values + 128 mask bytes</text>
+<path d="M360 300Q148 310 148 225" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M360 300Q148 310 148 225" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 300Q572 310 572 225" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M360 300Q572 310 572 225" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 300Q148 310 148 405" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M360 300Q148 310 148 405" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M360 300Q572 310 572 405" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M360 300Q572 310 572 405" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g class="float-a"><ellipse cx="360.0" cy="398.0" rx="117.6" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="237.50,265.00 360.00,333.00 360.00,388.00 237.50,320.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,333.00 482.50,265.00 482.50,320.00 360.00,388.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,197.00 482.50,265.00 360.00,333.00 237.50,265.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M237.50 265.00L360.00 197.00L482.50 265.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="360.00,203.90 370.97,209.97 360.00,216.03 349.03,209.97" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="379.58,214.73 390.55,220.80 379.58,226.87 368.62,220.80" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="399.17,225.57 410.13,231.63 399.17,237.70 388.20,231.63" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="418.75,236.40 429.72,242.47 418.75,248.53 407.78,242.47" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="438.33,247.23 449.30,253.30 438.33,259.37 427.37,253.30" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="457.92,258.07 468.88,264.13 457.92,270.20 446.95,264.13" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="340.42,214.73 351.38,220.80 340.42,226.87 329.45,220.80" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="360.00,225.57 370.97,231.63 360.00,237.70 349.03,231.63" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="379.58,236.40 390.55,242.47 379.58,248.53 368.62,242.47" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="399.17,247.23 410.13,253.30 399.17,259.37 388.20,253.30" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="418.75,258.07 429.72,264.13 418.75,270.20 407.78,264.13" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="438.33,268.90 449.30,274.97 438.33,281.03 427.37,274.97" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="320.83,225.57 331.80,231.63 320.83,237.70 309.87,231.63" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="340.42,236.40 351.38,242.47 340.42,248.53 329.45,242.47" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="360.00,247.23 370.97,253.30 360.00,259.37 349.03,253.30" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="379.58,258.07 390.55,264.13 379.58,270.20 368.62,264.13" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="399.17,268.90 410.13,274.97 399.17,281.03 388.20,274.97" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.61s" points="418.75,279.73 429.72,285.80 418.75,291.87 407.78,285.80" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="301.25,236.40 312.22,242.47 301.25,248.53 290.28,242.47" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="320.83,247.23 331.80,253.30 320.83,259.37 309.87,253.30" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="340.42,258.07 351.38,264.13 340.42,270.20 329.45,264.13" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="360.00,268.90 370.97,274.97 360.00,281.03 349.03,274.97" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.61s" points="379.58,279.73 390.55,285.80 379.58,291.87 368.62,285.80" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.84s" points="399.17,290.57 410.13,296.63 399.17,302.70 388.20,296.63" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="281.67,247.23 292.63,253.30 281.67,259.37 270.70,253.30" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="301.25,258.07 312.22,264.13 301.25,270.20 290.28,264.13" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="320.83,268.90 331.80,274.97 320.83,281.03 309.87,274.97" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.61s" points="340.42,279.73 351.38,285.80 340.42,291.87 329.45,285.80" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.84s" points="360.00,290.57 370.97,296.63 360.00,302.70 349.03,296.63" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-2.07s" points="379.58,301.40 390.55,307.47 379.58,313.53 368.62,307.47" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="262.08,258.07 273.05,264.13 262.08,270.20 251.12,264.13" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="281.67,268.90 292.63,274.97 281.67,281.03 270.70,274.97" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.61s" points="301.25,279.73 312.22,285.80 301.25,291.87 290.28,285.80" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.84s" points="320.83,290.57 331.80,296.63 320.83,302.70 309.87,296.63" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-2.07s" points="340.42,301.40 351.38,307.47 340.42,313.53 329.45,307.47" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-2.30s" points="360.00,312.23 370.97,318.30 360.00,324.37 349.03,318.30" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><g class="float-b">
+<ellipse cx="148.0" cy="283.0" rx="69.1" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="76.00,225.00 148.00,262.00 148.00,273.00 76.00,236.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="148.00,262.00 220.00,225.00 220.00,236.00 148.00,273.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="148.00,188.00 220.00,225.00 148.00,262.00 76.00,225.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M76.00 225.00L148.00 188.00L220.00 225.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<ellipse class="ring" cx="148" cy="225" rx="48" ry="23" transform="rotate(0 148 225)" fill="none" stroke="#0867c5" stroke-width="3" opacity=".85"/>
+</g><text x="148.00" y="303.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="700">VIEW 1</text>
+<g class="float-c">
+<ellipse cx="572.0" cy="283.0" rx="69.1" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="500.00,225.00 572.00,262.00 572.00,273.00 500.00,236.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="572.00,262.00 644.00,225.00 644.00,236.00 572.00,273.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="572.00,188.00 644.00,225.00 572.00,262.00 500.00,225.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M500.00 225.00L572.00 188.00L644.00 225.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<ellipse class="ring" cx="572" cy="225" rx="48" ry="23" transform="rotate(0 572 225)" fill="none" stroke="#0867c5" stroke-width="3" opacity=".85"/>
+</g><text x="572.00" y="303.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="700">VIEW 2</text>
+<g class="float-b">
+<ellipse cx="148.0" cy="463.0" rx="69.1" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="76.00,405.00 148.00,442.00 148.00,453.00 76.00,416.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="148.00,442.00 220.00,405.00 220.00,416.00 148.00,453.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="148.00,368.00 220.00,405.00 148.00,442.00 76.00,405.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M76.00 405.00L148.00 368.00L220.00 405.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<ellipse class="ring" cx="148" cy="405" rx="48" ry="23" transform="rotate(0 148 405)" fill="none" stroke="#0867c5" stroke-width="3" opacity=".85"/>
+</g><text x="148.00" y="483.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="700">VIEW 3</text>
+<g class="float-c">
+<ellipse cx="572.0" cy="463.0" rx="69.1" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="500.00,405.00 572.00,442.00 572.00,453.00 500.00,416.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="572.00,442.00 644.00,405.00 644.00,416.00 572.00,453.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="572.00,368.00 644.00,405.00 572.00,442.00 500.00,405.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M500.00 405.00L572.00 368.00L644.00 405.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<ellipse class="ring" cx="572" cy="405" rx="48" ry="23" transform="rotate(0 572 405)" fill="none" stroke="#0867c5" stroke-width="3" opacity=".85"/>
+</g><text x="572.00" y="483.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="700">VIEW 4</text>
+<text x="360.00" y="172.00" text-anchor="middle" font-size="42" fill="#0867c5" font-weight="750">1,152 B</text>
+<text x="360.00" y="530.00" text-anchor="middle" font-size="26" fill="#456180" font-weight="500">Shared bytes. No four copies.</text>
+</g></svg>

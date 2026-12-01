@@ -1,31 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
-<title id="title">When the process stops, check what it confirmed.</title>
-<desc id="desc">Recorded on Linux: 200 process-kill trials, 2,683 confirmed snapshots, 0 confirmed snapshots lost. A process kill is not a power cut; power-cut durability is not established.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}.flow{animation:travel 4s linear infinite}.spark{animation:glow 3s ease-in-out infinite}.orbit{transform-origin:360px 350px;animation:orbit 24s linear infinite}@keyframes travel{to{stroke-dashoffset:-80}}@keyframes glow{0%,100%{fill-opacity:.65}50%{fill-opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.flow,.spark,.orbit{animation:none!important}}</style>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#51e1c4"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13222d"/><stop offset="1" stop-color="#0b141c"/></linearGradient></defs>
-<rect x="1" y="1" width="718" height="898" rx="28" fill="url(#wash)" stroke="#314c5e" stroke-width="2"/><path d="M40 27H94" stroke="#51e1c4" stroke-width="5" stroke-linecap="round"/>
-<text x="40" y="66" font-size="26" fill="#b5c7d3" font-weight="600">03 / CRASH EVIDENCE</text>
-<text x="40" y="122" font-size="40" fill="#f2f8fb" font-weight="750">Stop. Reopen. Verify.</text>
-<path class="flow" d="M82 219V535" fill="none" stroke="#51e1c4" stroke-width="3" />
-<circle cx="82" cy="203" r="27" fill="#13222d" stroke="#81c7ff" stroke-width="3"/>
-<text x="82" y="213" text-anchor="middle" font-size="28" fill="#81c7ff" font-weight="700">1</text>
-<text x="132" y="199" font-size="30" fill="#81c7ff" font-weight="750">WRITE</text>
-<text x="132" y="239" font-size="28" fill="#f2f8fb" font-weight="500">Create the snapshot</text>
-<circle cx="82" cy="315" r="27" fill="#13222d" stroke="#51e1c4" stroke-width="3"/>
-<text x="82" y="325" text-anchor="middle" font-size="28" fill="#51e1c4" font-weight="700">2</text>
-<text x="132" y="311" font-size="30" fill="#51e1c4" font-weight="750">CONFIRM</text>
-<text x="132" y="351" font-size="28" fill="#f2f8fb" font-weight="500">Record what was acknowledged</text>
-<circle cx="82" cy="427" r="27" fill="#13222d" stroke="#ff9c9f" stroke-width="3"/>
-<text x="82" y="437" text-anchor="middle" font-size="28" fill="#ff9c9f" font-weight="700">3</text>
-<text x="132" y="423" font-size="30" fill="#ff9c9f" font-weight="750">KILL</text>
-<text x="132" y="463" font-size="28" fill="#f2f8fb" font-weight="500">Stop the writer process</text>
-<circle cx="82" cy="539" r="27" fill="#13222d" stroke="#51e1c4" stroke-width="3"/>
-<text x="82" y="549" text-anchor="middle" font-size="28" fill="#51e1c4" font-weight="700">4</text>
-<text x="132" y="535" font-size="30" fill="#51e1c4" font-weight="750">REOPEN</text>
-<text x="132" y="575" font-size="28" fill="#f2f8fb" font-weight="500">Check every confirmed record</text>
-<rect x="40" y="655" width="640" height="170" rx="20" fill="#1c3442" stroke="#314c5e" stroke-width="2"/>
-<text x="64" y="721" font-size="54" fill="#51e1c4" font-weight="750">0 of 2,683</text>
-<text x="64" y="766" font-size="30" fill="#f2f8fb" font-weight="650">confirmed snapshots lost</text>
-<text x="64" y="805" font-size="28" fill="#b5c7d3" font-weight="500">200 process-kill trials · one Linux host</text>
-<text x="360" y="870" text-anchor="middle" font-size="28" fill="#b5c7d3" font-weight="600">Power-cut durability: NOT_ESTABLISHED</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="620" viewBox="0 0 720 620" role="img" aria-labelledby="title desc">
+<title id="title">Stop. Reopen. Verify.</title>
+<desc id="desc">The recorded Linux process-kill experiment performed 200 trials. 2683 snapshots were acknowledged; 0 of them were lost. The four illustrated stages are write, acknowledge, kill the process and reopen. A process kill is not a power cut. Power-cut durability is not established. Animation and geometry are illustrative, not execution time or physical memory layout.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:9 15;stroke-linecap:round}.thin{stroke-linecap:round}.grid{stroke-linecap:round;fill:none}.spark{fill-opacity:.8}.float-a,.float-b,.float-c{transform-box:fill-box;transform-origin:center}.float-a{animation:floatA 6s ease-in-out infinite}.float-b{animation:floatB 7s ease-in-out infinite}.float-c{animation:floatA 8s ease-in-out -3s infinite}.flow{animation:flow 3.2s linear infinite}.shine{stroke-dasharray:65 700;animation:shine 5s linear infinite}.spark{animation:spark 3.8s ease-in-out infinite}.ring{stroke-dasharray:140 32 18 32;animation:ring 14s linear infinite}.ring-back{stroke-dasharray:80 24 8 24;animation:ring 20s linear reverse infinite}.beam{animation:beam 5s ease-in-out infinite}@keyframes floatA{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(-2deg)}}@keyframes floatB{0%,100%{transform:translateY(-5px) rotate(1.5deg)}50%{transform:translateY(5px) rotate(-1.5deg)}}@keyframes flow{to{stroke-dashoffset:-96}}@keyframes shine{to{stroke-dashoffset:-765}}@keyframes ring{to{stroke-dashoffset:-888}}@keyframes spark{0%,100%{fill-opacity:.35}50%{fill-opacity:1}}@keyframes beam{0%,100%{opacity:.18}50%{opacity:.52}}@media(prefers-reduced-motion:reduce){.float-a,.float-b,.float-c,.flow,.shine,.spark,.ring,.ring-back,.beam{animation:none!important}.particle{display:none!important}}</style>
+<defs><linearGradient id="background" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#102947"/><stop offset="1" stop-color="#06152b"/></linearGradient>
+<linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0e9ff"/><stop offset=".34" stop-color="#55baff"/><stop offset="1" stop-color="#0755b2"/></linearGradient><linearGradient id="blue-left"><stop stop-color="#0c356b"/><stop offset=".6" stop-color="#187bd2"/><stop offset="1" stop-color="#2aa9f7"/></linearGradient><linearGradient id="blue-right"><stop stop-color="#0c62b4"/><stop offset="1" stop-color="#031f4a"/></linearGradient><linearGradient id="silver-top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#ccd9eb"/><stop offset=".57" stop-color="#f5faff"/><stop offset="1" stop-color="#647d9d"/></linearGradient><linearGradient id="silver-left"><stop stop-color="#415a77"/><stop offset=".7" stop-color="#aabed6"/><stop offset="1" stop-color="#e1eaf4"/></linearGradient><linearGradient id="silver-right"><stop stop-color="#8099b8"/><stop offset="1" stop-color="#344c6b"/></linearGradient><linearGradient id="red-top"><stop stop-color="#ffd1de"/><stop offset="1" stop-color="#d52c60"/></linearGradient><linearGradient id="red-left"><stop stop-color="#701737"/><stop offset="1" stop-color="#de527b"/></linearGradient><linearGradient id="red-right"><stop stop-color="#b32951"/><stop offset="1" stop-color="#55112e"/></linearGradient><radialGradient id="light"><stop stop-color="#52bfff" stop-opacity=".6"/><stop offset="1" stop-color="#208fff" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#43baff" stop-opacity=".4"/><stop offset="1" stop-color="#43baff" stop-opacity="0"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#83d9ff"/></marker><clipPath id="canvas"><rect x="1" y="1" width="718" height="618" rx="28"/></clipPath></defs>
+<rect x="1" y="1" width="718" height="618" rx="28" fill="url(#background)" stroke="#294d76"/><g clip-path="url(#canvas)">
+<ellipse class="beam" cx="360" cy="530" rx="340" ry="145" fill="url(#light)" opacity=".22"/>
+<path class="grid" d="M35.0 380.0L-490.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M100.0 380.0L-320.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M165.0 380.0L-150.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M230.0 380.0L20.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M295.0 380.0L190.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M360.0 380.0L360.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M425.0 380.0L530.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M490.0 380.0L700.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M555.0 380.0L870.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M620.0 380.0L1040.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M685.0 380.0L1210.0 620.0" stroke="#294d76" opacity=".24"/>
+<path class="grid" d="M30 430.0H690" stroke="#294d76" opacity=".18"/>
+<path class="grid" d="M30 469.0H690" stroke="#294d76" opacity=".18"/>
+<path class="grid" d="M30 508.0H690" stroke="#294d76" opacity=".18"/>
+<path class="grid" d="M30 547.0H690" stroke="#294d76" opacity=".18"/>
+<path class="grid" d="M30 586.0H690" stroke="#294d76" opacity=".18"/>
+<text x="38.00" y="61.00" font-size="38" fill="#edf7ff" font-weight="750">Stop. Reopen. Verify.</text>
+<text x="40.00" y="99.00" font-size="22" fill="#a5bdd8" font-weight="600">RECORDED PROCESS-KILL EXPERIMENT</text>
+<path d="M260 213H440" fill="none" stroke="#83d9ff" stroke-width="9" opacity=".1"/><path class="flow" d="M260 213H440" fill="none" stroke="#83d9ff" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M260 213H440"/></circle>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite" path="M260 213H440"/></circle>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite" path="M260 213H440"/></circle>
+<path d="M590 230C680 230 680 360 590 360" fill="none" stroke="#83d9ff" stroke-width="9" opacity=".1"/><path class="flow" d="M590 230C680 230 680 360 590 360" fill="none" stroke="#83d9ff" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M590 230C680 230 680 360 590 360"/></circle>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite" path="M590 230C680 230 680 360 590 360"/></circle>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite" path="M590 230C680 230 680 360 590 360"/></circle>
+<path d="M440 385H260" fill="none" stroke="#83d9ff" stroke-width="9" opacity=".1"/><path class="flow" d="M440 385H260" fill="none" stroke="#83d9ff" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M440 385H260"/></circle>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite" path="M440 385H260"/></circle>
+<circle class="particle" r="4.5" fill="#83d9ff"><animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite" path="M440 385H260"/></circle>
+<g class="float-a">
+<ellipse cx="170.0" cy="281.0" rx="79.2" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="87.50,205.00 170.00,247.00 170.00,271.00 87.50,229.00" fill="url(#blue-left)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="170.00,247.00 252.50,205.00 252.50,229.00 170.00,271.00" fill="url(#blue-right)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="170.00,163.00 252.50,205.00 170.00,247.00 87.50,205.00" fill="url(#blue-top)" stroke="#b7e8ff" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M87.50 205.00L170.00 163.00L252.50 205.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="170.00,170.68 184.47,177.96 170.00,185.24 155.53,177.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="195.83,183.68 210.30,190.96 195.83,198.24 181.37,190.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="221.67,196.68 236.13,203.96 221.67,211.24 207.20,203.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="144.17,183.68 158.63,190.96 144.17,198.24 129.70,190.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="170.00,196.68 184.47,203.96 170.00,211.24 155.53,203.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="195.83,209.68 210.30,216.96 195.83,224.24 181.37,216.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="118.33,196.68 132.80,203.96 118.33,211.24 103.87,203.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="144.17,209.68 158.63,216.96 144.17,224.24 129.70,216.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="170.00,222.68 184.47,229.96 170.00,237.24 155.53,229.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="170.00" y="301.00" text-anchor="middle" font-size="28" fill="#edf7ff" font-weight="700">WRITE</text>
+<g class="float-b">
+<ellipse cx="540.0" cy="281.0" rx="79.2" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="457.50,205.00 540.00,247.00 540.00,271.00 457.50,229.00" fill="url(#blue-left)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="540.00,247.00 622.50,205.00 622.50,229.00 540.00,271.00" fill="url(#blue-right)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="540.00,163.00 622.50,205.00 540.00,247.00 457.50,205.00" fill="url(#blue-top)" stroke="#b7e8ff" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M457.50 205.00L540.00 163.00L622.50 205.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="540.00,170.68 554.47,177.96 540.00,185.24 525.53,177.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="565.83,183.68 580.30,190.96 565.83,198.24 551.37,190.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="591.67,196.68 606.13,203.96 591.67,211.24 577.20,203.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="514.17,183.68 528.63,190.96 514.17,198.24 499.70,190.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="540.00,196.68 554.47,203.96 540.00,211.24 525.53,203.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="565.83,209.68 580.30,216.96 565.83,224.24 551.37,216.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="488.33,196.68 502.80,203.96 488.33,211.24 473.87,203.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="514.17,209.68 528.63,216.96 514.17,224.24 499.70,216.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="540.00,222.68 554.47,229.96 540.00,237.24 525.53,229.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="540.00" y="301.00" text-anchor="middle" font-size="28" fill="#edf7ff" font-weight="700">CONFIRM</text>
+<g class="float-a">
+<ellipse cx="540.0" cy="441.0" rx="79.2" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="457.50,365.00 540.00,407.00 540.00,431.00 457.50,389.00" fill="url(#red-left)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="540.00,407.00 622.50,365.00 622.50,389.00 540.00,431.00" fill="url(#red-right)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="540.00,323.00 622.50,365.00 540.00,407.00 457.50,365.00" fill="url(#red-top)" stroke="#b7e8ff" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M457.50 365.00L540.00 323.00L622.50 365.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M526 351l28 28m0-28l-28 28" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</g><text x="540.00" y="461.00" text-anchor="middle" font-size="28" fill="#edf7ff" font-weight="700">KILL</text>
+<g class="float-b">
+<ellipse cx="170.0" cy="441.0" rx="79.2" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="87.50,365.00 170.00,407.00 170.00,431.00 87.50,389.00" fill="url(#blue-left)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="170.00,407.00 252.50,365.00 252.50,389.00 170.00,431.00" fill="url(#blue-right)" stroke="#294d76" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="170.00,323.00 252.50,365.00 170.00,407.00 87.50,365.00" fill="url(#blue-top)" stroke="#b7e8ff" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M87.50 365.00L170.00 323.00L252.50 365.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="170.00,330.68 184.47,337.96 170.00,345.24 155.53,337.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="195.83,343.68 210.30,350.96 195.83,358.24 181.37,350.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="221.67,356.68 236.13,363.96 221.67,371.24 207.20,363.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="144.17,343.68 158.63,350.96 144.17,358.24 129.70,350.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="170.00,356.68 184.47,363.96 170.00,371.24 155.53,363.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="195.83,369.68 210.30,376.96 195.83,384.24 181.37,376.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="118.33,356.68 132.80,363.96 118.33,371.24 103.87,363.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="144.17,369.68 158.63,376.96 144.17,384.24 129.70,376.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="170.00,382.68 184.47,389.96 170.00,397.24 155.53,389.96" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="170.00" y="461.00" text-anchor="middle" font-size="28" fill="#edf7ff" font-weight="700">REOPEN</text>
+<text x="360.00" y="535.00" text-anchor="middle" font-size="46" fill="#2197ff" font-weight="800">0 / 2,683 lost</text>
+<text x="360.00" y="585.00" text-anchor="middle" font-size="25" fill="#a5bdd8" font-weight="500">200 process kills · power cut untested</text>
+</g></svg>

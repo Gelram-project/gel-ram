@@ -1,39 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="965" viewBox="0 0 720 965" role="img" aria-labelledby="title desc">
-<title id="title">Seven parts of the memory core.</title>
-<desc id="desc">Seven documented memory-core parts. Arrows mean dependency to dependent, and are read from Cargo.toml. gel-orb to gel-store. gel-orb to gel-reader. gel-orb to gel-structural. gel-orb to gel-history. gel-structural to gel-history. Only dependencies among these seven parts are drawn. Shared gel-core and gel-kernel helpers are outside this diagram.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
-<rect x="1" y="1" width="718" height="963" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
-<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">04 / CORE MAP</text>
-<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">Seven parts, real links.</text>
-<path class="flow" d="M360 275V310H190V343" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M360 275V310H530V343" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M210 222H22V578H33" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M510 222H698V578H687" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<path class="flow" d="M340 578H373" fill="none" stroke="#007e70" stroke-width="3" marker-end="url(#arrow)" />
-<rect x="210" y="170" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="228" y="214" font-size="28" fill="#007e70" font-weight="700">gel-orb</text>
-<text x="228" y="253" font-size="28" fill="#122a38" font-weight="500">128-byte bit record</text>
-<rect x="40" y="350" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="58" y="394" font-size="28" fill="#116bb0" font-weight="700">gel-store</text>
-<text x="58" y="433" font-size="28" fill="#122a38" font-weight="500">Checked storage</text>
-<rect x="380" y="350" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="398" y="394" font-size="28" fill="#116bb0" font-weight="700">gel-reader</text>
-<text x="398" y="433" font-size="28" fill="#122a38" font-weight="500">Exact scoring</text>
-<rect x="40" y="525" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="58" y="569" font-size="28" fill="#007e70" font-weight="700">gel-structural</text>
-<text x="58" y="608" font-size="28" fill="#122a38" font-weight="500">XOR reconstruction</text>
-<rect x="380" y="525" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="398" y="569" font-size="28" fill="#007e70" font-weight="700">gel-history</text>
-<text x="398" y="608" font-size="28" fill="#122a38" font-weight="500">Record history</text>
-<text x="360" y="682" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Arrow: dependency → dependent</text>
-<path d="M40 720H680" stroke="#bdced6" stroke-width="2"/>
-<text x="40" y="764" font-size="28" fill="#405c6c" font-weight="600">No links to the other five in this map</text>
-<rect x="40" y="793" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="58" y="837" font-size="28" fill="#8d5800" font-weight="700">gel-phase-quad</text>
-<text x="58" y="876" font-size="28" fill="#122a38" font-weight="500">One Q8, four views</text>
-<rect x="380" y="793" width="300" height="105" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="398" y="837" font-size="28" fill="#8d5800" font-weight="700">gel-physics</text>
-<text x="398" y="876" font-size="28" fill="#122a38" font-weight="500">RAM measurements</text>
-<text x="360" y="939" text-anchor="middle" font-size="26" fill="#405c6c" font-weight="500">Shared gel-core / gel-kernel helpers omitted.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="620" viewBox="0 0 720 620" role="img" aria-labelledby="title desc">
+<title id="title">Inside the memory core.</title>
+<desc id="desc">Seven public memory-core components. Each arrow means dependency to dependent and is read from Cargo.toml: gel-orb to gel-store. gel-orb to gel-reader. gel-orb to gel-structural. gel-orb to gel-history. gel-structural to gel-history. gel-phase-quad and gel-physics have no dependencies to the other five within this subset. Shared gel-core and gel-kernel helpers are omitted. Motion is conceptual, not measured data traffic. Animation and geometry are illustrative, not execution time or physical memory layout.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:9 15;stroke-linecap:round}.thin{stroke-linecap:round}.grid{stroke-linecap:round;fill:none}.spark{fill-opacity:.8}</style>
+<defs><linearGradient id="background" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f0f6ff"/></linearGradient>
+<linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0e9ff"/><stop offset=".34" stop-color="#55baff"/><stop offset="1" stop-color="#0755b2"/></linearGradient><linearGradient id="blue-left"><stop stop-color="#0c356b"/><stop offset=".6" stop-color="#187bd2"/><stop offset="1" stop-color="#2aa9f7"/></linearGradient><linearGradient id="blue-right"><stop stop-color="#0c62b4"/><stop offset="1" stop-color="#031f4a"/></linearGradient><linearGradient id="silver-top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#ccd9eb"/><stop offset=".57" stop-color="#f5faff"/><stop offset="1" stop-color="#647d9d"/></linearGradient><linearGradient id="silver-left"><stop stop-color="#415a77"/><stop offset=".7" stop-color="#aabed6"/><stop offset="1" stop-color="#e1eaf4"/></linearGradient><linearGradient id="silver-right"><stop stop-color="#8099b8"/><stop offset="1" stop-color="#344c6b"/></linearGradient><linearGradient id="red-top"><stop stop-color="#ffd1de"/><stop offset="1" stop-color="#d52c60"/></linearGradient><linearGradient id="red-left"><stop stop-color="#701737"/><stop offset="1" stop-color="#de527b"/></linearGradient><linearGradient id="red-right"><stop stop-color="#b32951"/><stop offset="1" stop-color="#55112e"/></linearGradient><radialGradient id="light"><stop stop-color="#52bfff" stop-opacity=".6"/><stop offset="1" stop-color="#208fff" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#43baff" stop-opacity=".4"/><stop offset="1" stop-color="#43baff" stop-opacity="0"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#1478a7"/></marker><clipPath id="canvas"><rect x="1" y="1" width="718" height="618" rx="28"/></clipPath></defs>
+<rect x="1" y="1" width="718" height="618" rx="28" fill="url(#background)" stroke="#bdd0e9"/><g clip-path="url(#canvas)">
+<ellipse class="beam" cx="360" cy="530" rx="340" ry="145" fill="url(#light)" opacity=".22"/>
+<path class="grid" d="M35.0 380.0L-490.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M100.0 380.0L-320.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M165.0 380.0L-150.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M230.0 380.0L20.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M295.0 380.0L190.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M360.0 380.0L360.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M425.0 380.0L530.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M490.0 380.0L700.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M555.0 380.0L870.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M620.0 380.0L1040.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M685.0 380.0L1210.0 620.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M30 430.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 469.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 508.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 547.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 586.0H690" stroke="#bdd0e9" opacity=".18"/>
+<text x="38.00" y="61.00" font-size="38" fill="#102b4b" font-weight="750">Inside the memory core.</text>
+<text x="40.00" y="99.00" font-size="22" fill="#456180" font-weight="600">7 PARTS · REAL CARGO DEPENDENCIES</text>
+<path d="M310 195Q220 195 145 257" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M310 195Q220 195 145 257" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M410 195Q500 195 575 257" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M410 195Q500 195 575 257" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M338 218Q338 310 232 354" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M338 218Q338 310 232 354" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M382 218Q382 310 488 354" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M382 218Q382 310 488 354" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M290 382H430" fill="none" stroke="#1478a7" stroke-width="9" opacity=".1"/><path class="flow" d="M290 382H430" fill="none" stroke="#1478a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g class="float-a">
+<ellipse cx="360.0" cy="232.0" rx="74.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="282.00,170.00 360.00,205.00 360.00,222.00 282.00,187.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,205.00 438.00,170.00 438.00,187.00 360.00,222.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,135.00 438.00,170.00 360.00,205.00 282.00,170.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M282.00 170.00L360.00 135.00L438.00 170.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="360.00,142.72 373.07,148.51 360.00,154.29 346.93,148.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="383.33,153.05 396.40,158.84 383.33,164.63 370.27,158.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="406.67,163.39 419.73,169.17 406.67,174.96 393.60,169.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="336.67,153.05 349.73,158.84 336.67,164.63 323.60,158.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="360.00,163.39 373.07,169.17 360.00,174.96 346.93,169.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="383.33,173.72 396.40,179.51 383.33,185.29 370.27,179.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="313.33,163.39 326.40,169.17 313.33,174.96 300.27,169.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="336.67,173.72 349.73,179.51 336.67,185.29 323.60,179.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="360.00,184.05 373.07,189.84 360.00,195.63 346.93,189.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="360.00" y="253.00" text-anchor="middle" font-size="29" fill="#102b4b" font-weight="700">ORB</text>
+<g class="float-b">
+<ellipse cx="145.0" cy="332.0" rx="74.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="67.00,270.00 145.00,305.00 145.00,322.00 67.00,287.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="145.00,305.00 223.00,270.00 223.00,287.00 145.00,322.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="145.00,235.00 223.00,270.00 145.00,305.00 67.00,270.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M67.00 270.00L145.00 235.00L223.00 270.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="145.00,242.72 158.07,248.51 145.00,254.29 131.93,248.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="168.33,253.05 181.40,258.84 168.33,264.63 155.27,258.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="191.67,263.39 204.73,269.17 191.67,274.96 178.60,269.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="121.67,253.05 134.73,258.84 121.67,264.63 108.60,258.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="145.00,263.39 158.07,269.17 145.00,274.96 131.93,269.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="168.33,273.72 181.40,279.51 168.33,285.29 155.27,279.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="98.33,263.39 111.40,269.17 98.33,274.96 85.27,269.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="121.67,273.72 134.73,279.51 121.67,285.29 108.60,279.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="145.00,284.05 158.07,289.84 145.00,295.63 131.93,289.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="145.00" y="353.00" text-anchor="middle" font-size="29" fill="#102b4b" font-weight="700">Store</text>
+<g class="float-a">
+<ellipse cx="575.0" cy="332.0" rx="74.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="497.00,270.00 575.00,305.00 575.00,322.00 497.00,287.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="575.00,305.00 653.00,270.00 653.00,287.00 575.00,322.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="575.00,235.00 653.00,270.00 575.00,305.00 497.00,270.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M497.00 270.00L575.00 235.00L653.00 270.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="575.00,242.72 588.07,248.51 575.00,254.29 561.93,248.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="598.33,253.05 611.40,258.84 598.33,264.63 585.27,258.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="621.67,263.39 634.73,269.17 621.67,274.96 608.60,269.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="551.67,253.05 564.73,258.84 551.67,264.63 538.60,258.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="575.00,263.39 588.07,269.17 575.00,274.96 561.93,269.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="598.33,273.72 611.40,279.51 598.33,285.29 585.27,279.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="528.33,263.39 541.40,269.17 528.33,274.96 515.27,269.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="551.67,273.72 564.73,279.51 551.67,285.29 538.60,279.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="575.00,284.05 588.07,289.84 575.00,295.63 561.93,289.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="575.00" y="353.00" text-anchor="middle" font-size="29" fill="#102b4b" font-weight="700">Reader</text>
+<g class="float-b">
+<ellipse cx="215.0" cy="432.0" rx="74.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="137.00,370.00 215.00,405.00 215.00,422.00 137.00,387.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="215.00,405.00 293.00,370.00 293.00,387.00 215.00,422.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="215.00,335.00 293.00,370.00 215.00,405.00 137.00,370.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M137.00 370.00L215.00 335.00L293.00 370.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="215.00,342.72 228.07,348.51 215.00,354.29 201.93,348.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="238.33,353.05 251.40,358.84 238.33,364.63 225.27,358.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="261.67,363.39 274.73,369.17 261.67,374.96 248.60,369.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="191.67,353.05 204.73,358.84 191.67,364.63 178.60,358.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="215.00,363.39 228.07,369.17 215.00,374.96 201.93,369.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="238.33,373.72 251.40,379.51 238.33,385.29 225.27,379.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="168.33,363.39 181.40,369.17 168.33,374.96 155.27,369.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="191.67,373.72 204.73,379.51 191.67,385.29 178.60,379.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="215.00,384.05 228.07,389.84 215.00,395.63 201.93,389.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="215.00" y="453.00" text-anchor="middle" font-size="29" fill="#102b4b" font-weight="700">Rebuild</text>
+<g class="float-a">
+<ellipse cx="505.0" cy="432.0" rx="74.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="427.00,370.00 505.00,405.00 505.00,422.00 427.00,387.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="505.00,405.00 583.00,370.00 583.00,387.00 505.00,422.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="505.00,335.00 583.00,370.00 505.00,405.00 427.00,370.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M427.00 370.00L505.00 335.00L583.00 370.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="505.00,342.72 518.07,348.51 505.00,354.29 491.93,348.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="528.33,353.05 541.40,358.84 528.33,364.63 515.27,358.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="551.67,363.39 564.73,369.17 551.67,374.96 538.60,369.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="481.67,353.05 494.73,358.84 481.67,364.63 468.60,358.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="505.00,363.39 518.07,369.17 505.00,374.96 491.93,369.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="528.33,373.72 541.40,379.51 528.33,385.29 515.27,379.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="458.33,363.39 471.40,369.17 458.33,374.96 445.27,369.17" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="481.67,373.72 494.73,379.51 481.67,385.29 468.60,379.51" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="505.00,384.05 518.07,389.84 505.00,395.63 491.93,389.84" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+</g><text x="505.00" y="453.00" text-anchor="middle" font-size="29" fill="#102b4b" font-weight="700">History</text>
+<path d="M40 474H680" stroke="#bdd0e9" stroke-dasharray="4 9"/>
+<ellipse cx="185.0" cy="566.0" rx="81.6" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="100.00,519.00 185.00,545.00 185.00,556.00 100.00,530.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="185.00,545.00 270.00,519.00 270.00,530.00 185.00,556.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="185.00,493.00 270.00,519.00 185.00,545.00 100.00,519.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M100.00 519.00L185.00 493.00L270.00 519.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<text x="185.00" y="575.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="650">Q8 quad</text>
+<ellipse cx="535.0" cy="566.0" rx="81.6" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="450.00,519.00 535.00,545.00 535.00,556.00 450.00,530.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="535.00,545.00 620.00,519.00 620.00,530.00 535.00,556.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="535.00,493.00 620.00,519.00 535.00,545.00 450.00,519.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M450.00 519.00L535.00 493.00L620.00 519.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<text x="535.00" y="575.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="650">RAM physics</text>
+<text x="360.00" y="604.00" text-anchor="middle" font-size="21" fill="#456180" font-weight="500">Dependency → dependent · independent parts below</text>
+</g></svg>
