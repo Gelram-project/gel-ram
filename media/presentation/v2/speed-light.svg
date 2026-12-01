@@ -1,20 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800" role="img" aria-labelledby="title desc">
-<title id="title">Timing, with its scope attached.</title>
-<desc id="desc">Historical timing set against v0.6.1 on one machine. 100 of 133 cases were faster beyond their own A/A band in both recorded runs; 33 other cases are not classified as uniformly slower. This is not a prediction of speed on another machine.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}.flow{animation:travel 4s linear infinite}.spark{animation:glow 3s ease-in-out infinite}.orbit{transform-origin:360px 350px;animation:orbit 24s linear infinite}@keyframes travel{to{stroke-dashoffset:-80}}@keyframes glow{0%,100%{fill-opacity:.65}50%{fill-opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.flow,.spark,.orbit{animation:none!important}}</style>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
-<rect x="1" y="1" width="718" height="798" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
-<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">06 / HISTORICAL TIMINGS</text>
-<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">Timing, with its scope.</text>
-<text x="40" y="240" font-size="82" fill="#007e70" font-weight="800">100 / 133</text>
-<text x="40" y="295" font-size="34" fill="#122a38" font-weight="700">faster in both runs</text>
-<text x="40" y="339" font-size="28" fill="#405c6c" font-weight="500">Each beyond its own A/A noise band.</text>
-<rect x="40" y="390" width="640" height="48" rx="10" fill="#bdced6"/><rect x="40" y="390" width="481.203" height="48" rx="10" fill="#007e70"/><path class="flow" d="M50 414H511.203" stroke="#ffffff" stroke-width="3"/>
-<text x="40" y="489" font-size="28" fill="#007e70" font-weight="650">100 repeat gains</text>
-<text x="440" y="489" font-size="28" fill="#405c6c" font-weight="600">33 other cases</text>
-<rect x="40" y="540" width="640" height="150" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="64" y="591" font-size="30" fill="#122a38" font-weight="700">Baseline: v0.6.1</text>
-<text x="64" y="633" font-size="28" fill="#405c6c" font-weight="500">20 Oct + 4 Nov 2026 · one machine</text>
-<text x="64" y="673" font-size="28" fill="#405c6c" font-weight="500">No promise for different hardware.</text>
-<text x="360" y="751" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Some cases are neutral or regress.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+<title id="title">Timing, with its scope.</title>
+<desc id="desc">Historical comparison against v0.6.1, on one machine: 100 of 133 cases were faster beyond their own A/A noise bands in both retained runs, dated 20 October and 4 November 2026. The 33 remaining cases are not uniformly slower. The spatial bar's horizontal lengths encode counts; its depth is decorative. No speed on different hardware is promised. Animation and geometry are illustrative, not execution time or physical memory layout.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:9 15;stroke-linecap:round}.thin{stroke-linecap:round}.grid{stroke-linecap:round;fill:none}.spark{fill-opacity:.8}.float-a,.float-b,.float-c{transform-box:fill-box;transform-origin:center}.float-a{animation:floatA 6s ease-in-out infinite}.float-b{animation:floatB 7s ease-in-out infinite}.float-c{animation:floatA 8s ease-in-out -3s infinite}.flow{animation:flow 3.2s linear infinite}.shine{stroke-dasharray:65 700;animation:shine 5s linear infinite}.spark{animation:spark 3.8s ease-in-out infinite}.ring{stroke-dasharray:140 32 18 32;animation:ring 14s linear infinite}.ring-back{stroke-dasharray:80 24 8 24;animation:ring 20s linear reverse infinite}.beam{animation:beam 5s ease-in-out infinite}@keyframes floatA{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(-2deg)}}@keyframes floatB{0%,100%{transform:translateY(-5px) rotate(1.5deg)}50%{transform:translateY(5px) rotate(-1.5deg)}}@keyframes flow{to{stroke-dashoffset:-96}}@keyframes shine{to{stroke-dashoffset:-765}}@keyframes ring{to{stroke-dashoffset:-888}}@keyframes spark{0%,100%{fill-opacity:.35}50%{fill-opacity:1}}@keyframes beam{0%,100%{opacity:.18}50%{opacity:.52}}@media(prefers-reduced-motion:reduce){.float-a,.float-b,.float-c,.flow,.shine,.spark,.ring,.ring-back,.beam{animation:none!important}.particle{display:none!important}}</style>
+<defs><linearGradient id="background" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f0f6ff"/></linearGradient>
+<linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0e9ff"/><stop offset=".34" stop-color="#55baff"/><stop offset="1" stop-color="#0755b2"/></linearGradient><linearGradient id="blue-left"><stop stop-color="#0c356b"/><stop offset=".6" stop-color="#187bd2"/><stop offset="1" stop-color="#2aa9f7"/></linearGradient><linearGradient id="blue-right"><stop stop-color="#0c62b4"/><stop offset="1" stop-color="#031f4a"/></linearGradient><linearGradient id="silver-top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#ccd9eb"/><stop offset=".57" stop-color="#f5faff"/><stop offset="1" stop-color="#647d9d"/></linearGradient><linearGradient id="silver-left"><stop stop-color="#415a77"/><stop offset=".7" stop-color="#aabed6"/><stop offset="1" stop-color="#e1eaf4"/></linearGradient><linearGradient id="silver-right"><stop stop-color="#8099b8"/><stop offset="1" stop-color="#344c6b"/></linearGradient><linearGradient id="red-top"><stop stop-color="#ffd1de"/><stop offset="1" stop-color="#d52c60"/></linearGradient><linearGradient id="red-left"><stop stop-color="#701737"/><stop offset="1" stop-color="#de527b"/></linearGradient><linearGradient id="red-right"><stop stop-color="#b32951"/><stop offset="1" stop-color="#55112e"/></linearGradient><radialGradient id="light"><stop stop-color="#52bfff" stop-opacity=".6"/><stop offset="1" stop-color="#208fff" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#43baff" stop-opacity=".4"/><stop offset="1" stop-color="#43baff" stop-opacity="0"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#1478a7"/></marker><clipPath id="canvas"><rect x="1" y="1" width="718" height="538" rx="28"/></clipPath></defs>
+<rect x="1" y="1" width="718" height="538" rx="28" fill="url(#background)" stroke="#bdd0e9"/><g clip-path="url(#canvas)">
+<ellipse class="beam" cx="360" cy="450" rx="340" ry="145" fill="url(#light)" opacity=".22"/>
+<path class="grid" d="M35.0 300.0L-490.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M100.0 300.0L-320.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M165.0 300.0L-150.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M230.0 300.0L20.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M295.0 300.0L190.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M360.0 300.0L360.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M425.0 300.0L530.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M490.0 300.0L700.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M555.0 300.0L870.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M620.0 300.0L1040.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M685.0 300.0L1210.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M30 350.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 389.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 428.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 467.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 506.0H690" stroke="#bdd0e9" opacity=".18"/>
+<text x="38.00" y="61.00" font-size="38" fill="#102b4b" font-weight="750">Timing, with its scope.</text>
+<text x="40.00" y="99.00" font-size="22" fill="#456180" font-weight="600">BASELINE v0.6.1 · BOTH RUNS · ONE HOST</text>
+<text x="360.00" y="194.00" text-anchor="middle" font-size="66" fill="#0867c5" font-weight="800">100 / 133</text>
+<text x="360.00" y="237.00" text-anchor="middle" font-size="27" fill="#102b4b" font-weight="600">faster beyond their own noise band</text>
+<ellipse cx="360.0" cy="411.0" rx="292.8" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="64.00,317.00 616.00,317.00 660.00,266.00 108.00,266.00" fill="url(#silver-top)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="64.00,317.00 479.04,317.00 523.04,266.00 108.00,266.00" fill="url(#blue-top)" stroke="#1478a7" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="64.00,317.00 479.04,317.00 479.04,388.00 64.00,388.00" fill="url(#blue-left)" stroke="#0867c5" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="479.04,317.00 616.00,317.00 616.00,388.00 479.04,388.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="616.00,317.00 660.00,266.00 660.00,337.00 616.00,388.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M64 317H616L660 266" fill="none" stroke="#ffffff" stroke-width="3" opacity=".8"/><path d="M85 349H464.04" fill="none" stroke="#e7f8ff" stroke-width="9" opacity=".1"/><path class="flow" d="M85 349H464.04" fill="none" stroke="#e7f8ff" stroke-width="2.5"/>
+<circle class="particle" r="4.5" fill="#e7f8ff"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M85 349H464.04"/></circle>
+<circle class="particle" r="4.5" fill="#e7f8ff"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite" path="M85 349H464.04"/></circle>
+<circle class="particle" r="4.5" fill="#e7f8ff"><animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite" path="M85 349H464.04"/></circle>
+<text x="64.00" y="452.00" font-size="30" fill="#0867c5" font-weight="750">100 faster</text>
+<text x="451.00" y="452.00" font-size="30" fill="#456180" font-weight="650">33 other</text>
+<text x="360.00" y="510.00" text-anchor="middle" font-size="24" fill="#456180" font-weight="500">Some cases are neutral or regress.</text>
+</g></svg>

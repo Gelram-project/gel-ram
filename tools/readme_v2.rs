@@ -9,6 +9,8 @@ use std::collections::BTreeSet;
 const README: &str = include_str!("readme_v2.md.txt");
 const HTML: &str = include_str!("readme_v2.html.txt");
 const MARKER: &str = "<!-- GEL_MULTIMEDIA_PRESENTATION_V2 -->";
+const BRAND_PATH: &str = "media/brand/gel-ram-logo.jpg";
+const BRAND_SHA256: &str = "7dfec0de9178ab5a94ef4c3cfa0681445a4102a86de2154babdc093e0f2dede3";
 const ARCHIVES: &[(&str, &str)] = &[
     (
         "README-CLASSIC.md",
@@ -38,10 +40,19 @@ const GUIDE: &str = r#"# Multimedia README presentation
 
 ## Current and classic editions
 
-The main [README](../README.md) is the V2 edition. Nine new diagrams explain the
-public record, verification, restart, read path, architecture, evidence, timing
-and scope. The diagrams are illustrations; their motion is not measured work,
-application state, runtime, a new benchmark or a live CI result.
+The main [README](../README.md) is the compact V2 edition. Its four sections put
+the quick start, six recording previews and nine animated spatial diagrams first.
+Technical contracts, source citations and detailed limitations remain in
+expandable sections. The diagrams are illustrations; their motion is not measured
+work, application state, runtime, a new benchmark or a live CI result.
+
+The blue-and-silver project mark is the exact JPEG published by the
+[project's GitHub account](https://github.com/Gelram-project), retained at
+[media/brand/gel-ram-logo.jpg](../media/brand/gel-ram-logo.jpg). Its original bytes
+and source are documented in the [brand record](../media/brand/README.md).
+The generator checks its exact SHA-256 before generating the presentation.
+The mark is not redrawn as a cube. Spatial record shapes elsewhere illustrate
+the memory examples and do not replace the project mark.
 
 The [classic README](../README-CLASSIC.md), [classic local page](../README-MULTIMEDIA-CLASSIC.html)
 and [classic presentation guide](README-PRESENTATION-CLASSIC.md) are exact copies
@@ -265,6 +276,7 @@ fn check_markup(name: &str, text: &str) -> Result<()> {
 }
 
 fn outputs() -> Result<Vec<(String, String)>> {
+    check_brand()?;
     let f = facts()?;
     let goal = goal()?;
     let readme = substitute(README, &f, &goal)?;
@@ -294,6 +306,13 @@ fn check_archives() -> Result<()> {
         if hash(path)? != *expected {
             return Err(format!("classic archive changed: {path}").into());
         }
+    }
+    Ok(())
+}
+
+fn check_brand() -> Result<()> {
+    if hash(BRAND_PATH)? != BRAND_SHA256 {
+        return Err("the original project brand image changed".into());
     }
     Ok(())
 }
@@ -355,6 +374,7 @@ pub(super) fn run(write: bool) -> Result<()> {
     if super::check_media()? != media {
         return Err("historical media changed during V2 generation".into());
     }
+    check_brand()?;
     if write {
         println!(
             "README_PRESENTATION=BUILT_V2 exact classic archives and historical media preserved"

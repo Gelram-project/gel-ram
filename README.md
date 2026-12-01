@@ -6,50 +6,18 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/hero-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/hero-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/hero-dark.svg">
-  <img src="media/presentation/v2/hero-light.svg" width="720" alt="GEL RAM public memory core. A conceptual animation of a record and its read paths; no live measurement.">
+  <img src="media/presentation/v2/hero-light.svg" width="720" alt="Original GEL RAM logo with an illustrative 3D scene.">
 </picture>
 
-**An inspectable memory core in Rust. Store a record once, read it through four exact views, and verify the bytes you get back.**
+**Public memory tools in Rust. One record, four exact views.**
 
-This public repository contains the memory formats, readers, integrity checks and reproduction tools. Knowledge encoding and the answering build are private. The public command examples use your bytes or synthetic records.
+[Run](#check-it-yourself) · [Explore](#explore) · [Watch](#see-it-in-action) · [Docs](#documentation) · [Classic](README-CLASSIC.md) · [HTML](README-MULTIMEDIA.html)
 
-**Explore:** [Run it](#check-it-yourself) · [Q8](#one-record-four-exact-views) · [Read path](#follow-the-read-path) · [Integrity](#exact-bytes-or-a-refusal) · [Evidence](#the-public-checks-drawn-from-their-files) · [Demos](#see-it-in-action) · [Architecture](#the-memory-core)
+Encoding and answering are private. Animation speed is not measured runtime.
 
-[Release notes v0.9.0](RELEASE-NOTES-v0.9.0.md) · [Previous README, preserved](README-CLASSIC.md) · [Full-page edition](README-MULTIMEDIA.html) · [Static replay gallery](media/gifs/STATIC.md)
+<a id="check-it-yourself"></a>
 
-*The diagrams illustrate mechanisms. Animation speed is not measured runtime. Reduced-motion preferences select still diagrams; each new diagram also has a direct still-image link.*
-
-[Still header](media/presentation/v2/hero-still-light.svg)
-
-## Public tools and the research goal
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/scope-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/scope-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/scope-dark.svg">
-  <img src="media/presentation/v2/scope-light.svg" width="720" alt="Three boundaries: public verifiable memory tools, private encoding and answering, and the text AI research goal.">
-</picture>
-
-[Still scope diagram](media/presentation/v2/scope-still-light.svg)
-
-The goal is a text AI that holds a free conversation in Polish and English: it answers in sentences of its own, not pasted excerpts, from what it holds, shows the source it relied on, and says it does not know when it holds nothing on the question.
-
-The text AI is a goal, not a result ([the goal](docs/GOAL.md)). Hardware-level memory computation and power-cut durability of snapshots and of the record history are `NOT_ESTABLISHED` ([claim registry](docs/CLAIMS.md)).
-
-<details><summary>What is public and what is private, in words</summary>
-
-| Status | What it covers |
-|:---|:---|
-| **You can check it here** | One record read back exactly through four views; a changed byte refused; a killed process losing nothing it confirmed. One command each, [below](#check-it-yourself). |
-| **Private** | The step that prints text into records, and the private build that answers from them; both exist only on the author's machine. [9 published commitments](docs/COMMITMENTS.md) fix the exact contents of private source trees, data sets, a sealed sample and the target Q8 Quad quantizer as of their dates; only their labels say what each holds. |
-| **Not established** | The text AI, hardware-level memory computation and power-cut durability of snapshots and of the record history; see the line above. |
-
-</details>
-
-## Check it yourself
-
-With [Git](https://git-scm.com/) and [rustup](https://rustup.rs) installed, run each line separately. Setup downloads the repository and toolchain; the examples then run offline.
-No independent run on a second machine has been reported yet: [post yours in issue #20](https://github.com/Gelram-project/gel-ram/issues/20).
+## Run
 
 ```sh
 git clone https://github.com/Gelram-project/gel-ram.git
@@ -58,6 +26,13 @@ rustup toolchain install 1.100.0 --profile minimal --component rustfmt --compone
 cargo fetch --locked
 cargo run --locked --offline --release -p gel-live-lab -- --literal README.md
 ```
+
+Expected: `ROUNDTRIP=4/4 DIFFERENT_BITS=0` · `TAMPER=REJECTED`.
+
+<details><summary>Setup, commands and limits</summary>
+
+With [Git](https://git-scm.com/) and [rustup](https://rustup.rs) installed, run each line separately. Setup downloads the repository and toolchain; the examples then run offline.
+No independent run on a second machine has been reported yet: [post yours in issue #20](https://github.com/Gelram-project/gel-ram/issues/20).
 
 Look for `ROUNDTRIP=4/4 DIFFERENT_BITS=0` and `TAMPER=REJECTED`. This first example checks literal bytes.
 
@@ -94,7 +69,13 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
 
 </details>
 
-## One record, four exact views
+</details>
+
+## Explore
+
+<a id="one-record-four-exact-views"></a>
+
+### Q8
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/q8-still-dark.svg">
@@ -102,6 +83,207 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/q8-dark.svg">
   <img src="media/presentation/v2/q8-light.svg" width="720" alt="Diagram of the Q8 payload and mask, with four equivalent read views sharing a stored record.">
 </picture>
+
+[Still](media/presentation/v2/q8-still-light.svg)
+
+<a id="follow-the-read-path"></a>
+
+### Read path
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/read-path-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/read-path-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/read-path-dark.svg">
+  <img src="media/presentation/v2/read-path-light.svg" width="720" alt="The literal example follows a file through one Q8 record, four byte reconstructions and a changed-copy refusal. This is not language generation.">
+</picture>
+
+[Still](media/presentation/v2/read-path-still-light.svg)
+
+<a id="exact-bytes-or-a-refusal"></a>
+
+### Integrity
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/integrity-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/integrity-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/integrity-dark.svg">
+  <img src="media/presentation/v2/integrity-light.svg" width="720" alt="The SHA-256 computed from the bytes is compared with the retained pin. Matching bytes can be accepted; a changed copy is refused.">
+</picture>
+
+[Still](media/presentation/v2/integrity-still-light.svg)
+
+<a id="a-killed-process-loses-nothing-it-confirmed"></a>
+
+### Restart
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/restart-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/restart-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/restart-dark.svg">
+  <img src="media/presentation/v2/restart-light.svg" width="720" alt="Recorded process-kill experiment, separating acknowledged snapshots from unfinished work. Power interruption was not tested.">
+</picture>
+
+[Still](media/presentation/v2/restart-still-light.svg)
+
+<a id="the-public-checks-drawn-from-their-files"></a>
+
+### Evidence
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/evidence-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/evidence-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/evidence-dark.svg">
+  <img src="media/presentation/v2/evidence-light.svg" width="720" alt="Separate recorded evidence sets for Q8 comparisons, format mutations and memory samples. Their counts describe different checks.">
+</picture>
+
+[Still](media/presentation/v2/evidence-still-light.svg)
+
+<a id="speed-timed-against-v061"></a>
+
+### Performance
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/speed-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/speed-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/speed-dark.svg">
+  <img src="media/presentation/v2/speed-light.svg" width="720" alt="Cases faster beyond their own baseline noise bands in both retained runs. Other cases are not all regressions. Measurements came from one host.">
+</picture>
+
+[Still](media/presentation/v2/speed-still-light.svg)
+
+<a id="the-memory-core"></a>
+
+### Architecture
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/architecture-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/architecture-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/architecture-dark.svg">
+  <img src="media/presentation/v2/architecture-light.svg" width="720" alt="Seven memory-core components and the Cargo dependencies among them, with the independent components shown separately.">
+</picture>
+
+[Still](media/presentation/v2/architecture-still-light.svg)
+
+<a id="public-tools-and-the-research-goal"></a>
+
+### Scope
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/scope-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/scope-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/scope-dark.svg">
+  <img src="media/presentation/v2/scope-light.svg" width="720" alt="Three boundaries: public verifiable memory tools, private encoding and answering, and the text AI research goal.">
+</picture>
+
+[Still](media/presentation/v2/scope-still-light.svg)
+
+<a id="see-it-in-action"></a>
+
+## Watch
+
+Six edited 12-second replays; playback speed is not runtime.
+
+<a id="01--your-bytes-one-record-four-views-back"></a>
+
+### 01 · Literal bytes
+
+<a href="media/gifs/07-literal-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/07-literal-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/07-literal-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/07-literal-dark.gif"><img alt="Your bytes. One record. Four views back." src="media/gifs/07-literal-light.gif" width="1000" loading="lazy"></picture></a>
+
+[Transcript](media/gifs/07-literal.txt)
+
+<a id="02--exact-quotes-a-verifiable-restart"></a>
+
+### 02 · Quotes and restart
+
+<a href="media/gifs/01-evidence-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/01-evidence-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/01-evidence-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/01-evidence-dark.gif"><img alt="Exact quotes. A verifiable restart." src="media/gifs/01-evidence-light.gif" width="1000" loading="lazy"></picture></a>
+
+[Transcript](media/gifs/01-evidence.txt)
+
+<a id="03--changed-source-old-citation-refused"></a>
+
+### 03 · Stale citation
+
+<a href="media/gifs/02-stale-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/02-stale-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/02-stale-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/02-stale-dark.gif"><img alt="Changed source. Old citation refused." src="media/gifs/02-stale-light.gif" width="1000" loading="lazy"></picture></a>
+
+[Transcript](media/gifs/02-stale.txt)
+
+<a id="04--backup-inspect-restore"></a>
+
+### 04 · Backup and restore
+
+<a href="media/gifs/03-backup-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/03-backup-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/03-backup-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/03-backup-dark.gif"><img alt="Backup. Inspect. Restore." src="media/gifs/03-backup-light.gif" width="1000" loading="lazy"></picture></a>
+
+[Transcript](media/gifs/03-backup.txt)
+
+<a id="05--one-command-inspect-every-result"></a>
+
+### 05 · Reproduce
+
+<a href="media/gifs/04-reproduce-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/04-reproduce-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/04-reproduce-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/04-reproduce-dark.gif"><img alt="One command. Inspect every result." src="media/gifs/04-reproduce-light.gif" width="1000" loading="lazy"></picture></a>
+
+[Transcript](media/gifs/04-reproduce.txt)
+
+<a id="06--changed-bytes-retained-pin-refusal"></a>
+
+### 06 · Integrity
+
+<a href="media/gifs/05-integrity-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/05-integrity-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/05-integrity-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/05-integrity-dark.gif"><img alt="Changed bytes. Retained pin. Refusal." src="media/gifs/05-integrity-light.gif" width="1000" loading="lazy"></picture></a>
+
+[Transcript](media/gifs/05-integrity.txt)
+
+<details><summary>Replay sources and stills</summary>
+
+Six edited 12-second replays of recorded public-tool runs; the pacing is not execution time. Each preview now uses the full available column. Open a replay to inspect its original terminal output.
+
+[Static view](media/gifs/STATIC.md) · [Original source and hashes](media/gifs/MANIFEST.txt)
+
+**01 · Literal bytes.** [Transcript](media/gifs/07-literal.txt) · [Light full size](media/gifs/07-literal-light.gif) · [Dark full size](media/gifs/07-literal-dark.gif) · [Still frame](media/gifs/07-literal-light.png)
+
+**02 · Quotes and restart.** [Transcript](media/gifs/01-evidence.txt) · [Light full size](media/gifs/01-evidence-light.gif) · [Dark full size](media/gifs/01-evidence-dark.gif) · [Still frame](media/gifs/01-evidence-light.png)
+
+**03 · Stale citation.** [Transcript](media/gifs/02-stale.txt) · [Light full size](media/gifs/02-stale-light.gif) · [Dark full size](media/gifs/02-stale-dark.gif) · [Still frame](media/gifs/02-stale-light.png)
+
+**04 · Backup and restore.** [Transcript](media/gifs/03-backup.txt) · [Light full size](media/gifs/03-backup-light.gif) · [Dark full size](media/gifs/03-backup-dark.gif) · [Still frame](media/gifs/03-backup-light.png)
+
+**05 · Reproduce.** [Transcript](media/gifs/04-reproduce.txt) · [Light full size](media/gifs/04-reproduce-light.gif) · [Dark full size](media/gifs/04-reproduce-dark.gif) · [Still frame](media/gifs/04-reproduce-light.png)
+
+**06 · Integrity.** [Transcript](media/gifs/05-integrity.txt) · [Light full size](media/gifs/05-integrity-light.gif) · [Dark full size](media/gifs/05-integrity-dark.gif) · [Still frame](media/gifs/05-integrity-light.png)
+
+</details>
+
+<a id="documentation"></a>
+
+## Docs
+
+<details><summary>Mechanisms, evidence and limits</summary>
+
+**An inspectable memory core in Rust. Store a record once, read it through four exact views, and verify the bytes you get back.**
+
+This public repository contains the memory formats, readers, integrity checks and reproduction tools. Knowledge encoding and the answering build are private. The public command examples use your bytes or synthetic records.
+
+*The diagrams illustrate mechanisms. Animation speed is not measured runtime. Reduced-motion preferences select still diagrams; each new diagram also has a direct still-image link.*
+
+[Still header](media/presentation/v2/hero-still-light.svg)
+
+### Public scope and research goal
+
+[Still scope diagram](media/presentation/v2/scope-still-light.svg)
+
+The goal is a text AI that holds a free conversation in Polish and English: it answers in sentences of its own, not pasted excerpts, from what it holds, shows the source it relied on, and says it does not know when it holds nothing on the question.
+
+The text AI is a goal, not a result ([the goal](docs/GOAL.md)). Hardware-level memory computation and power-cut durability of snapshots and of the record history are `NOT_ESTABLISHED` ([claim registry](docs/CLAIMS.md)).
+
+<details><summary>What is public and what is private, in words</summary>
+
+| Status | What it covers |
+|:---|:---|
+| **You can check it here** | One record read back exactly through four views; a changed byte refused; a killed process losing nothing it confirmed. One command each, [below](#check-it-yourself). |
+| **Private** | The step that prints text into records, and the private build that answers from them; both exist only on the author's machine. [9 published commitments](docs/COMMITMENTS.md) fix the exact contents of private source trees, data sets, a sealed sample and the target Q8 Quad quantizer as of their dates; only their labels say what each holds. |
+| **Not established** | The text AI, hardware-level memory computation and power-cut durability of snapshots and of the record history; see the line above. |
+
+</details>
+
+### Q8 contract
 
 The moving paths show alternative ways to read the same stored values. They do not represent parallel processors or extra stored knowledge.
 
@@ -126,27 +308,13 @@ Four views are not four independent memories, four votes or a speedup.
 
 </details>
 
-## Follow the read path
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/read-path-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/read-path-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/read-path-dark.svg">
-  <img src="media/presentation/v2/read-path-light.svg" width="720" alt="The literal example follows a file through one Q8 record, four byte reconstructions and a changed-copy refusal. This is not language generation.">
-</picture>
+### Literal readout
 
 Follow a file through the literal example: up to its first 1,024 bytes enter one Q8 record, four views reconstruct those bytes, and a changed copy is checked for refusal. The diagram explains the command shown above.
 
 [Literal example and its limits](docs/LIVE-LAB.md) · [Q8 contract](docs/Q8-QUAD.md) · [Still diagram](media/presentation/v2/read-path-still-light.svg)
 
-## Exact bytes, or a refusal
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/integrity-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/integrity-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/integrity-dark.svg">
-  <img src="media/presentation/v2/integrity-light.svg" width="720" alt="The SHA-256 computed from the bytes is compared with the retained pin. Matching bytes can be accepted; a changed copy is refused.">
-</picture>
+### Integrity contract
 
 [Still diagram](media/presentation/v2/integrity-still-light.svg)
 
@@ -172,14 +340,7 @@ ends with `GEL_EVIDENCE_DEMO=PASS`.
 
 </details>
 
-## A killed process loses nothing it confirmed
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/restart-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/restart-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/restart-dark.svg">
-  <img src="media/presentation/v2/restart-light.svg" width="720" alt="Recorded process-kill experiment, separating acknowledged snapshots from unfinished work. Power interruption was not tested.">
-</picture>
+### Recorded process kills
 
 [Still diagram](media/presentation/v2/restart-still-light.svg)
 
@@ -201,14 +362,7 @@ intact ([fault tests](docs/PUBLICATION-FAULT-TESTS.md)).
 
 </details>
 
-## The public checks, drawn from their files
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/evidence-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/evidence-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/evidence-dark.svg">
-  <img src="media/presentation/v2/evidence-light.svg" width="720" alt="Separate recorded evidence sets for Q8 comparisons, format mutations and memory samples. Their counts describe different checks.">
-</picture>
+### Evidence sources
 
 Read these as separate evidence sets. A successful record comparison, a format mutation and a memory sample answer different questions.
 
@@ -230,14 +384,7 @@ Both images are drawn from the committed mutation report and the property map wh
 
 </details>
 
-## Speed, timed against v0.6.1
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/speed-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/speed-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/speed-dark.svg">
-  <img src="media/presentation/v2/speed-light.svg" width="720" alt="Cases faster beyond their own baseline noise bands in both retained runs. Other cases are not all regressions. Measurements came from one host.">
-</picture>
+### Timing scope
 
 **100 of 133 cases** were faster beyond their own A/A noise bands in both retained runs. This comparison is from one machine, with the baseline and conditions documented below.
 
@@ -261,66 +408,11 @@ Each case timed against two copies of the baseline, then once more with no other
 
 </details>
 
-## See it in action
-
-Six edited 12-second replays of recorded public-tool runs; the pacing is not execution time. Each preview now uses the full available column. Open a replay to inspect its original terminal output.
-
-[Static view](media/gifs/STATIC.md) · [Original source and hashes](media/gifs/MANIFEST.txt)
-
-### 01 · Your bytes. One record. Four views back.
-
-<a href="media/gifs/07-literal-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/07-literal-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/07-literal-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/07-literal-dark.gif"><img alt="Your bytes. One record. Four views back." src="media/gifs/07-literal-light.gif" width="1000" loading="lazy"></picture></a>
-
-[Transcript](media/gifs/07-literal.txt) · [Light full size](media/gifs/07-literal-light.gif) · [Dark full size](media/gifs/07-literal-dark.gif) · [Still frame](media/gifs/07-literal-light.png)
-
-<details><summary>02 · Exact quotes. A verifiable restart.</summary>
-
-<a href="media/gifs/01-evidence-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/01-evidence-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/01-evidence-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/01-evidence-dark.gif"><img alt="Exact quotes. A verifiable restart." src="media/gifs/01-evidence-light.gif" width="1000" loading="lazy"></picture></a>
-
-[Transcript](media/gifs/01-evidence.txt) · [Light full size](media/gifs/01-evidence-light.gif) · [Dark full size](media/gifs/01-evidence-dark.gif) · [Still frame](media/gifs/01-evidence-light.png)
-
 </details>
 
-<details><summary>03 · Changed source. Old citation refused.</summary>
+<a id="new-in-09-and-in-08"></a>
 
-<a href="media/gifs/02-stale-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/02-stale-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/02-stale-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/02-stale-dark.gif"><img alt="Changed source. Old citation refused." src="media/gifs/02-stale-light.gif" width="1000" loading="lazy"></picture></a>
-
-[Transcript](media/gifs/02-stale.txt) · [Light full size](media/gifs/02-stale-light.gif) · [Dark full size](media/gifs/02-stale-dark.gif) · [Still frame](media/gifs/02-stale-light.png)
-
-</details>
-
-<details><summary>04 · Backup. Inspect. Restore.</summary>
-
-<a href="media/gifs/03-backup-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/03-backup-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/03-backup-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/03-backup-dark.gif"><img alt="Backup. Inspect. Restore." src="media/gifs/03-backup-light.gif" width="1000" loading="lazy"></picture></a>
-
-[Transcript](media/gifs/03-backup.txt) · [Light full size](media/gifs/03-backup-light.gif) · [Dark full size](media/gifs/03-backup-dark.gif) · [Still frame](media/gifs/03-backup-light.png)
-
-</details>
-
-<details><summary>05 · One command. Inspect every result.</summary>
-
-<a href="media/gifs/04-reproduce-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/04-reproduce-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/04-reproduce-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/04-reproduce-dark.gif"><img alt="One command. Inspect every result." src="media/gifs/04-reproduce-light.gif" width="1000" loading="lazy"></picture></a>
-
-[Transcript](media/gifs/04-reproduce.txt) · [Light full size](media/gifs/04-reproduce-light.gif) · [Dark full size](media/gifs/04-reproduce-dark.gif) · [Still frame](media/gifs/04-reproduce-light.png)
-
-</details>
-
-<details><summary>06 · Changed bytes. Retained pin. Refusal.</summary>
-
-<a href="media/gifs/05-integrity-light.gif"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/gifs/05-integrity-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="media/gifs/05-integrity-light.png"><source media="(prefers-color-scheme: dark)" srcset="media/gifs/05-integrity-dark.gif"><img alt="Changed bytes. Retained pin. Refusal." src="media/gifs/05-integrity-light.gif" width="1000" loading="lazy"></picture></a>
-
-[Transcript](media/gifs/05-integrity.txt) · [Light full size](media/gifs/05-integrity-light.gif) · [Dark full size](media/gifs/05-integrity-dark.gif) · [Still frame](media/gifs/05-integrity-light.png)
-
-</details>
-
-## The memory core
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/architecture-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/architecture-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/architecture-dark.svg">
-  <img src="media/presentation/v2/architecture-light.svg" width="720" alt="Seven memory-core components and the Cargo dependencies among them, with the independent components shown separately.">
-</picture>
+<details><summary>Components and changes</summary>
 
 Seven core parts, with the actual Cargo relationships among them. This view is a subset of the 14 local packages, not the full private research system.
 
@@ -348,7 +440,7 @@ Seven core parts, with the actual Cargo relationships among them. This view is a
 
 </details>
 
-## New in 0.9, and in 0.8
+### Release details
 
 <details><summary>What changed, in words</summary>
 
@@ -364,7 +456,15 @@ Seven core parts, with the actual Cargo relationships among them. This view is a
 
 </details>
 
-## Private work, fixed in time
+</details>
+
+<a id="private-work-fixed-in-time"></a>
+<a id="using-gel-ram"></a>
+<a id="about"></a>
+
+<details><summary>License and project</summary>
+
+### Private commitments
 
 Private files, hashed now; checkable once the owner hands them over. A hash shows they did not change, not that they are correct. [Commitments](docs/COMMITMENTS.md)
 
@@ -381,7 +481,7 @@ It shows the files existed and did not change, not that they are correct. The au
 
 </details>
 
-## Using GEL RAM
+### License terms
 
 Source-available: noncommercial use and evaluation are allowed; Monetized Use needs a written Commercial Agreement first; the [LICENSE](LICENSE) controls.
 
@@ -413,7 +513,19 @@ This README adds no rights; the [LICENSE](LICENSE) controls
 
 </details>
 
-## Documentation
+### Project and attribution
+
+GEL RAM is an independent hobby and research project by **RR — GEL RAM Project**, developed with AI assistance; this repository is not the complete private research system.
+Third-party material keeps its own terms: the Rust Book fixture (MIT), the Unicode data files and the tables derived from them (Unicode License v3) and the quoted Wikipedia passages (CC BY-SA 4.0) ([third-party notices](THIRD-PARTY-NOTICES.md)).
+[Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [CLA privacy](CLA-PRIVACY.md) · [Media rights](media/RIGHTS.md)
+
+</details>
+
+<a id="previous-presentation"></a>
+
+<details><summary>Documentation and archives</summary>
+
+[Release notes v0.9.0](RELEASE-NOTES-v0.9.0.md)
 
 | Start and use | Inspect and reproduce | Project |
 |:---|:---|:---|
@@ -425,14 +537,8 @@ This README adds no rights; the [LICENSE](LICENSE) controls
 
 The [full-page edition](README-MULTIMEDIA.html) opens from your checkout in a browser; GitHub shows HTML files as source ([presentation guide](docs/README-PRESENTATION.md)).
 
-### Previous presentation
+### Preserved editions
 
 The previous [README](README-CLASSIC.md), [full-page edition](README-MULTIMEDIA-CLASSIC.html) and [presentation guide](docs/README-PRESENTATION-CLASSIC.md) are preserved byte for byte. They describe their archived revision. Their original images and recordings remain in place.
 
-## About
-
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/logo-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/logo-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="media/presentation/logo-dark.svg"><img alt="GEL RAM logo: a glass cube of record cells around an accent core." src="media/presentation/logo-light.svg" width="120"></picture>
-
-GEL RAM is an independent hobby and research project by **RR — GEL RAM Project**, developed with AI assistance; this repository is not the complete private research system.
-Third-party material keeps its own terms: the Rust Book fixture (MIT), the Unicode data files and the tables derived from them (Unicode License v3) and the quoted Wikipedia passages (CC BY-SA 4.0) ([third-party notices](THIRD-PARTY-NOTICES.md)).
-[Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [CLA privacy](CLA-PRIVACY.md) · [Media rights](media/RIGHTS.md)
+</details>

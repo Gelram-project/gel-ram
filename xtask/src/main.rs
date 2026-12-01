@@ -146,7 +146,7 @@ const REVIEWED_ASSETS: &[(&str, &str)] = &[
     // Exact script-free documentation presentation assets; no HTML/SVG wildcard.
     (
         "README-MULTIMEDIA.html",
-        "9d1cbedb459a7651cf1ede522d24374d7a7661db49b11d52112024956a7af708",
+        "75f6e1d0bfd769710abeca1ce8ec7e8c005ce1cc148e42d690df1ac79b6d0dde",
     ),
     (
         "media/presentation/header-light.svg",
@@ -563,147 +563,152 @@ const REVIEWED_ASSETS: &[(&str, &str)] = &[
     ),
     (
         "media/presentation/v2/hero-light.svg",
-        "132c9b84d963d80e509952f48d037c941b8f163f9b24c89590dff5cbb42eefcf",
+        "957f17dc76810d92efe3888b12969c0438e866a9ff8b2afdaa7b8355b9ce1b8a",
     ),
     (
         "media/presentation/v2/hero-dark.svg",
-        "e79567631978884f5609645ed5d68544c80b6701f0917f663e198bf1296b6e26",
+        "957f17dc76810d92efe3888b12969c0438e866a9ff8b2afdaa7b8355b9ce1b8a",
     ),
     (
         "media/presentation/v2/hero-still-light.svg",
-        "d1f3889c855b4f453c3760685c6ca2f3f3971c0895f1db2bcd79380ef2dde916",
+        "20522513d506579f3f9591eff9b38f98a0ac598f00061b622e2b39401d9d5e32",
     ),
     (
         "media/presentation/v2/hero-still-dark.svg",
-        "ee86fe3b34dd5a4592322c33391f10f4aa5a5957e0f7d74f5d32382ce8ce350a",
+        "20522513d506579f3f9591eff9b38f98a0ac598f00061b622e2b39401d9d5e32",
     ),
     (
         "media/presentation/v2/q8-light.svg",
-        "54de95d169ff2daa6e704b351ccbd425298057a2acba7b9c640a550e8899ae9f",
+        "926c7be9d372dbabce35b1659359b2b7e9ab1c3336796601eb97cfd90da077e1",
     ),
     (
         "media/presentation/v2/q8-dark.svg",
-        "36896f597647f17c2a32546d749da1b67f67e3feed9f7c71519899c7702fabae",
+        "af66cd447d36bcb6d7d26ebc031f24e9939130e8f27baf20cc7f75f8a4415cfa",
     ),
     (
         "media/presentation/v2/q8-still-light.svg",
-        "7dd8a73613944f411720afe0dd77755ed268932313000a1bf6d16ad41de5c977",
+        "c4dd9068bce3a5448491e0e67e2ed003d23a7ee5f939dfab7a4299c862e5d4e0",
     ),
     (
         "media/presentation/v2/q8-still-dark.svg",
-        "f841006bf76cf2576b8de02b1d094342d4c2faf8c06734c08c55d49564bf4bce",
+        "6116919caa8dbee40609b5427b662ec09ab8591fb5753fa02dcf810c5754a396",
     ),
     (
         "media/presentation/v2/integrity-light.svg",
-        "a0b9663ba58c27011b05db8936800041486832cb683708ccd2588a275c44ff45",
+        "b8595c4be3b90445700f4dd84bac44d5de6f8d3f80ac2efe384cc332ed93cd48",
     ),
     (
         "media/presentation/v2/integrity-dark.svg",
-        "bebd8a411386981a5a72aa1d9be34cfc42f1e90d9b40c1d3e7d399f6a0c09aa7",
+        "90aec7254e9b6fd74c01c0ac8ede8f9e7d9988f113247c537eca3d8ad7a3de0c",
     ),
     (
         "media/presentation/v2/integrity-still-light.svg",
-        "cecba3a85dee8ec4a8aa3c1851bb35d65bce7a8f537706d929a512a413d6dd91",
+        "4225fd9e918031ba93177f3601cf5f146c669d9c24e797accd0e56fbe149a7dd",
     ),
     (
         "media/presentation/v2/integrity-still-dark.svg",
-        "d849541d7036044a043770ed4ca09159a8eb7450acda8764e5e5defb6a48bed2",
+        "b0d4c41028c87bdb33c1d9b198339c0ba2281ba73b58e344e758010db4c9a530",
     ),
     (
         "media/presentation/v2/restart-light.svg",
-        "97cf16496e45240fcc4eaee0de89f253cf6c72a4b24242cb85f288581730066d",
+        "0bd86bfa0757ee45e06eeb4c4c1ee67d499c232600f86d8bd8b4d7c811eb2d5b",
     ),
     (
         "media/presentation/v2/restart-dark.svg",
-        "de487088c5446e218a91b15de5cf1e3b4681e4de9f4e7434485c03a9aedb3e58",
+        "9bdff90c870acef60c9009424dacb6ceb7307cfaef2fb579c538019c900bef3d",
     ),
     (
         "media/presentation/v2/restart-still-light.svg",
-        "d8f90ec6cd7ea503fd1951e6474e482290ea068fa064bd0c839adf95722110c4",
+        "a4c7d30d8be5877dab255b093398dae9178554c3d8f2d84b41609a43a9874001",
     ),
     (
         "media/presentation/v2/restart-still-dark.svg",
-        "2cac0511166661c9d2d72465718a0575f08c8b129e2eadac6a3942ebe771a97c",
+        "22a456db27309be46d537a060b885a0bad52ebbc0721369614b34d4ec51c432b",
     ),
     (
         "media/presentation/v2/architecture-light.svg",
-        "093665e57baa5adf1a9f5540b13e29d18f0f0f611d78804f82df6f1c5afcf964",
+        "597ff6b9cbceb327da594d0e0c7235c75b7755bd578fad29a19b12ab5ac7cb72",
     ),
     (
         "media/presentation/v2/architecture-dark.svg",
-        "02e822e3f6ac9d3a8b72723b28a2ca505ac17ffc0e535069db142fbefa8cfc3a",
+        "fb893bf3f56ed0d8b02e34fe79c0c2f95e5ae161cfb9d54f900ff64cc409abf1",
     ),
     (
         "media/presentation/v2/architecture-still-light.svg",
-        "aab9146cf72abd4b538f001efd13a0eb3a45cedcc45e9a33bf32a6c61e7f6566",
+        "3eccb9107bacf8b18f7f1b8e21fbbbbcf1289b9130abfda5f2ccf66c9d58929e",
     ),
     (
         "media/presentation/v2/architecture-still-dark.svg",
-        "aef9f2663603c716d517c17cef4515843a3fae7fdbe211a1696a35ff91431044",
+        "27661a95fab7dd8c2e1d64230595bac38690143df94d6bb051cc9786d11a15b4",
     ),
     (
         "media/presentation/v2/evidence-light.svg",
-        "21958750c858e197303a15018ca9dccaa43403d26607db7f48538395f2780119",
+        "7f8084c758a8b2208b6ef23138bf07589d333719c04fa09e5fc9a04ad875cc8e",
     ),
     (
         "media/presentation/v2/evidence-dark.svg",
-        "49e862d37631955f6e14657c809d4af34b5106512d914cbb5d9fbf4aef604860",
+        "9da77691ba666a0a8630fbab229560b9f90f4d8f8fa784346bf32b483d1712d4",
     ),
     (
         "media/presentation/v2/evidence-still-light.svg",
-        "7cefd37c43a8b542be250981b64cc5df125fbbc96ab9809223fa6393ef29be34",
+        "592c5f04dfa3c649a2d73d58baf44880ba13aba2939bff68b836a6c69c8f5b18",
     ),
     (
         "media/presentation/v2/evidence-still-dark.svg",
-        "e37332e4c8e1dc5116ebc95ddb81d57e2f8560a4dcb2cfa95c005abf0331c262",
+        "796ccab913abcd6c93dd0968fb694ced279235ab95370d9f08e8ba3b780381ba",
     ),
     (
         "media/presentation/v2/speed-light.svg",
-        "4eb27736a0875c3b52c317f456e88dc1929f89fd025ae51250d561975cd6fcb4",
+        "5abd7d4d4cafbd2e334fe09c3af8b01e00af471385b85a7a8e8676056c1ddd13",
     ),
     (
         "media/presentation/v2/speed-dark.svg",
-        "9318e521f03e03df848d05185f2c43cd51aa71859912aa5da7c928056927c561",
+        "2c4bd376025379c779a52bdb51fdb9474aaea644e3d1f51bdeeca7289e63612d",
     ),
     (
         "media/presentation/v2/speed-still-light.svg",
-        "9d6022e8896a9accb99ca7efda1c6275412288152936b7a26ebf0151da0e2e9a",
+        "a9e08328f3107d886494734e289ed61553afdf2b7871aa7eff3f30901e127238",
     ),
     (
         "media/presentation/v2/speed-still-dark.svg",
-        "24f2bb049641f864705bb99414a62649d1b82f4733222a93f808c46e540cbe87",
+        "122af864ed1cb3c1feeccfb71dcca0aa1b4f5a6b89aac07931ead65d08e29fec",
     ),
     (
         "media/presentation/v2/scope-light.svg",
-        "c980a8fb370cb238791af7c37e1a820d8a68e0208e286dc909a77d644d1cde1e",
+        "5710ac5f5cc5f05acce854058f68cce92abba9a86c597745a47c3fd9f8a05edb",
     ),
     (
         "media/presentation/v2/scope-dark.svg",
-        "76ce0d540fc67d09ef99bbbba16f6a1ecc879265541e7b7d6f4765e2cd3fd1c3",
+        "b97b6da440a5e7979240d83df8e42ff322358319e840fc42539637e6802b48c1",
     ),
     (
         "media/presentation/v2/scope-still-light.svg",
-        "aa2f37c0e1b7f8ec27de1f86daab3a7041fd928b855dbc1e678cbeb3909f3777",
+        "f748cea23ccb6c5f89206c3fe19113965dc5423e2c47c3e9122f10e50f7e6ab3",
     ),
     (
         "media/presentation/v2/scope-still-dark.svg",
-        "ec9568bba6d42265fd13eb620c6e14c7cccf0b29a9bd8ed573b17a0b64be694b",
+        "aadd56d1c77594af5f36f96bfe7a88fcab7af8a6834619ad5b04a85942674d14",
     ),
     (
         "media/presentation/v2/read-path-light.svg",
-        "a2de43849c09e8c7e4a4d1cb77407d62bdfc66503eb86dfeb10e3d6471eceafb",
+        "74844fc690d181747ff4838cc6cd3f4b4f19462f4ce3f96e79e9b5444fc953c1",
     ),
     (
         "media/presentation/v2/read-path-dark.svg",
-        "b6e13e10c8d90eb0cd561be21cfd9b57f5821e4fedf3255eb931fde341667713",
+        "ffbc7bf9fe201bcaadb427096699f0af8938ea9be1883a7a66d1737bdf80e227",
     ),
     (
         "media/presentation/v2/read-path-still-light.svg",
-        "3526b4c07c32375ffe410af907aeef4cdde2f90dcb8e2401bc2b973c86fd29d9",
+        "b380daf01bb6ac2e35eea9e37042f31061d52bf472294df72877281dd6442e94",
     ),
     (
         "media/presentation/v2/read-path-still-dark.svg",
-        "e248fc2e60508b7f2b9817671f1973d8cb9e323c0073bfd0ce3a4ddcbde24ffa",
+        "3197fac3307f2926b866297fb649fcbb0a4e97fafde2c4a5ff1d45ef4394a431",
+    ),
+    // Exact README V2 diagrams and the preserved classic HTML edition.
+    (
+        "media/brand/gel-ram-logo.jpg",
+        "7dfec0de9178ab5a94ef4c3cfa0681445a4102a86de2154babdc093e0f2dede3",
     ),
 ];
 

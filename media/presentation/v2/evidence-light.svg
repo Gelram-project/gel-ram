@@ -1,29 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="890" viewBox="0 0 720 890" role="img" aria-labelledby="title desc">
-<title id="title">Evidence has a boundary.</title>
-<desc id="desc">Recorded evidence: 48 of 48 exact-view checks; 179 format mutants in the committed matrix; 72 process-wide memory samples across 8 operations, on one host. These are separate datasets, not a combined score or live status.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}.flow{animation:travel 4s linear infinite}.spark{animation:glow 3s ease-in-out infinite}.orbit{transform-origin:360px 350px;animation:orbit 24s linear infinite}@keyframes travel{to{stroke-dashoffset:-80}}@keyframes glow{0%,100%{fill-opacity:.65}50%{fill-opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.flow,.spark,.orbit{animation:none!important}}</style>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
-<rect x="1" y="1" width="718" height="888" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
-<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">05 / EVIDENCE AT A GLANCE</text>
-<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">Evidence has a boundary.</text>
-<rect x="40" y="165" width="640" height="180" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="64" y="231" font-size="54" fill="#007e70" font-weight="750">48/48</text>
-<text x="280" y="220" font-size="28" fill="#007e70" font-weight="700">Q8 RUNS</text>
-<text x="280" y="270" font-size="28" fill="#122a38" font-weight="500">Bit-for-bit equality</text>
-<text x="280" y="311" font-size="26" fill="#405c6c" font-weight="500">Meaning was not measured</text>
-<path class="flow" d="M64 276H230" stroke="#007e70" stroke-width="3"/>
-<rect x="40" y="372" width="640" height="180" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="64" y="438" font-size="54" fill="#116bb0" font-weight="750">179</text>
-<text x="280" y="427" font-size="28" fill="#116bb0" font-weight="700">FORMAT MUTANTS</text>
-<text x="280" y="477" font-size="28" fill="#122a38" font-weight="500">Every recorded case checked</text>
-<text x="280" y="518" font-size="26" fill="#405c6c" font-weight="500">A finite set of mutations</text>
-<path class="flow" d="M64 483H230" stroke="#116bb0" stroke-width="3"/>
-<rect x="40" y="579" width="640" height="180" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
-<text x="64" y="645" font-size="54" fill="#8d5800" font-weight="750">72</text>
-<text x="280" y="634" font-size="28" fill="#8d5800" font-weight="700">MEMORY SAMPLES</text>
-<text x="280" y="684" font-size="28" fill="#122a38" font-weight="500">Process-wide, one host</text>
-<text x="280" y="725" font-size="26" fill="#405c6c" font-weight="500">Untimed measurements</text>
-<path class="flow" d="M64 690H230" stroke="#8d5800" stroke-width="3"/>
-<text x="360" y="831" text-anchor="middle" font-size="30" fill="#122a38" font-weight="600">Separate datasets. Explicit limits.</text>
-<text x="360" y="871" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Recorded evidence, not live status.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+<title id="title">Evidence you can inspect.</title>
+<desc id="desc">Separate recorded datasets: 48 of 48 Q8 exact-view runs, 179 format mutants, and 72 process-wide RAM samples of 8 operations on one host. Counts use different units and are not a common score. The equal-height display plinths do not compare magnitudes. These figures are recorded evidence, not live CI status or a semantic-accuracy measurement. Animation and geometry are illustrative, not execution time or physical memory layout.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:9 15;stroke-linecap:round}.thin{stroke-linecap:round}.grid{stroke-linecap:round;fill:none}.spark{fill-opacity:.8}.float-a,.float-b,.float-c{transform-box:fill-box;transform-origin:center}.float-a{animation:floatA 6s ease-in-out infinite}.float-b{animation:floatB 7s ease-in-out infinite}.float-c{animation:floatA 8s ease-in-out -3s infinite}.flow{animation:flow 3.2s linear infinite}.shine{stroke-dasharray:65 700;animation:shine 5s linear infinite}.spark{animation:spark 3.8s ease-in-out infinite}.ring{stroke-dasharray:140 32 18 32;animation:ring 14s linear infinite}.ring-back{stroke-dasharray:80 24 8 24;animation:ring 20s linear reverse infinite}.beam{animation:beam 5s ease-in-out infinite}@keyframes floatA{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(-2deg)}}@keyframes floatB{0%,100%{transform:translateY(-5px) rotate(1.5deg)}50%{transform:translateY(5px) rotate(-1.5deg)}}@keyframes flow{to{stroke-dashoffset:-96}}@keyframes shine{to{stroke-dashoffset:-765}}@keyframes ring{to{stroke-dashoffset:-888}}@keyframes spark{0%,100%{fill-opacity:.35}50%{fill-opacity:1}}@keyframes beam{0%,100%{opacity:.18}50%{opacity:.52}}@media(prefers-reduced-motion:reduce){.float-a,.float-b,.float-c,.flow,.shine,.spark,.ring,.ring-back,.beam{animation:none!important}.particle{display:none!important}}</style>
+<defs><linearGradient id="background" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f0f6ff"/></linearGradient>
+<linearGradient id="blue-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0e9ff"/><stop offset=".34" stop-color="#55baff"/><stop offset="1" stop-color="#0755b2"/></linearGradient><linearGradient id="blue-left"><stop stop-color="#0c356b"/><stop offset=".6" stop-color="#187bd2"/><stop offset="1" stop-color="#2aa9f7"/></linearGradient><linearGradient id="blue-right"><stop stop-color="#0c62b4"/><stop offset="1" stop-color="#031f4a"/></linearGradient><linearGradient id="silver-top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".3" stop-color="#ccd9eb"/><stop offset=".57" stop-color="#f5faff"/><stop offset="1" stop-color="#647d9d"/></linearGradient><linearGradient id="silver-left"><stop stop-color="#415a77"/><stop offset=".7" stop-color="#aabed6"/><stop offset="1" stop-color="#e1eaf4"/></linearGradient><linearGradient id="silver-right"><stop stop-color="#8099b8"/><stop offset="1" stop-color="#344c6b"/></linearGradient><linearGradient id="red-top"><stop stop-color="#ffd1de"/><stop offset="1" stop-color="#d52c60"/></linearGradient><linearGradient id="red-left"><stop stop-color="#701737"/><stop offset="1" stop-color="#de527b"/></linearGradient><linearGradient id="red-right"><stop stop-color="#b32951"/><stop offset="1" stop-color="#55112e"/></linearGradient><radialGradient id="light"><stop stop-color="#52bfff" stop-opacity=".6"/><stop offset="1" stop-color="#208fff" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#43baff" stop-opacity=".4"/><stop offset="1" stop-color="#43baff" stop-opacity="0"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#1478a7"/></marker><clipPath id="canvas"><rect x="1" y="1" width="718" height="538" rx="28"/></clipPath></defs>
+<rect x="1" y="1" width="718" height="538" rx="28" fill="url(#background)" stroke="#bdd0e9"/><g clip-path="url(#canvas)">
+<ellipse class="beam" cx="360" cy="450" rx="340" ry="145" fill="url(#light)" opacity=".22"/>
+<path class="grid" d="M35.0 300.0L-490.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M100.0 300.0L-320.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M165.0 300.0L-150.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M230.0 300.0L20.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M295.0 300.0L190.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M360.0 300.0L360.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M425.0 300.0L530.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M490.0 300.0L700.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M555.0 300.0L870.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M620.0 300.0L1040.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M685.0 300.0L1210.0 540.0" stroke="#bdd0e9" opacity=".24"/>
+<path class="grid" d="M30 350.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 389.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 428.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 467.0H690" stroke="#bdd0e9" opacity=".18"/>
+<path class="grid" d="M30 506.0H690" stroke="#bdd0e9" opacity=".18"/>
+<text x="38.00" y="61.00" font-size="38" fill="#102b4b" font-weight="750">Evidence you can inspect.</text>
+<text x="40.00" y="99.00" font-size="22" fill="#456180" font-weight="600">RECORDED SETS · SEPARATE UNITS</text>
+<ellipse cx="138.0" cy="471.0" rx="86.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="47.50,395.00 138.00,437.00 138.00,461.00 47.50,419.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="138.00,437.00 228.50,395.00 228.50,419.00 138.00,461.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="138.00,353.00 228.50,395.00 138.00,437.00 47.50,395.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M47.50 395.00L138.00 353.00L228.50 395.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<g class="float-a">
+<ellipse cx="138.0" cy="403.0" rx="66.7" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="68.50,292.00 138.00,327.00 138.00,393.00 68.50,358.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="138.00,327.00 207.50,292.00 207.50,358.00 138.00,393.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="138.00,257.00 207.50,292.00 138.00,327.00 68.50,292.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M68.50 292.00L138.00 257.00L207.50 292.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="138.00,262.88 147.10,267.36 138.00,271.84 128.90,267.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="154.25,270.88 163.35,275.36 154.25,279.84 145.15,275.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="170.50,278.88 179.60,283.36 170.50,287.84 161.40,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="186.75,286.88 195.85,291.36 186.75,295.84 177.65,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="121.75,270.88 130.85,275.36 121.75,279.84 112.65,275.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="138.00,278.88 147.10,283.36 138.00,287.84 128.90,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="154.25,286.88 163.35,291.36 154.25,295.84 145.15,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="170.50,294.88 179.60,299.36 170.50,303.84 161.40,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="105.50,278.88 114.60,283.36 105.50,287.84 96.40,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="121.75,286.88 130.85,291.36 121.75,295.84 112.65,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="138.00,294.88 147.10,299.36 138.00,303.84 128.90,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="154.25,302.88 163.35,307.36 154.25,311.84 145.15,307.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="89.25,286.88 98.35,291.36 89.25,295.84 80.15,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="105.50,294.88 114.60,299.36 105.50,303.84 96.40,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="121.75,302.88 130.85,307.36 121.75,311.84 112.65,307.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="138.00,310.88 147.10,315.36 138.00,319.84 128.90,315.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<ellipse class="ring" cx="138" cy="310" rx="88" ry="28" transform="rotate(-17 138 310)" fill="none" stroke="#1478a7" stroke-width="3" opacity=".85"/>
+</g><text x="138.00" y="185.00" text-anchor="middle" font-size="47" fill="#0867c5" font-weight="800">48/48</text>
+<text x="138.00" y="228.00" text-anchor="middle" font-size="23" fill="#102b4b" font-weight="750">Q8 RUNS</text>
+<text x="138.00" y="467.00" text-anchor="middle" font-size="24" fill="#456180" font-weight="500">exact views</text>
+<ellipse cx="360.0" cy="471.0" rx="86.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="269.50,395.00 360.00,437.00 360.00,461.00 269.50,419.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,437.00 450.50,395.00 450.50,419.00 360.00,461.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,353.00 450.50,395.00 360.00,437.00 269.50,395.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M269.50 395.00L360.00 353.00L450.50 395.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<g class="float-b">
+<ellipse cx="360.0" cy="403.0" rx="66.7" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="290.50,292.00 360.00,327.00 360.00,393.00 290.50,358.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,327.00 429.50,292.00 429.50,358.00 360.00,393.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="360.00,257.00 429.50,292.00 360.00,327.00 290.50,292.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M290.50 292.00L360.00 257.00L429.50 292.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="360.00,262.88 369.10,267.36 360.00,271.84 350.90,267.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="376.25,270.88 385.35,275.36 376.25,279.84 367.15,275.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="392.50,278.88 401.60,283.36 392.50,287.84 383.40,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="408.75,286.88 417.85,291.36 408.75,295.84 399.65,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="343.75,270.88 352.85,275.36 343.75,279.84 334.65,275.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="360.00,278.88 369.10,283.36 360.00,287.84 350.90,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="376.25,286.88 385.35,291.36 376.25,295.84 367.15,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="392.50,294.88 401.60,299.36 392.50,303.84 383.40,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="327.50,278.88 336.60,283.36 327.50,287.84 318.40,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="343.75,286.88 352.85,291.36 343.75,295.84 334.65,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="360.00,294.88 369.10,299.36 360.00,303.84 350.90,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="376.25,302.88 385.35,307.36 376.25,311.84 367.15,307.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="311.25,286.88 320.35,291.36 311.25,295.84 302.15,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="327.50,294.88 336.60,299.36 327.50,303.84 318.40,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="343.75,302.88 352.85,307.36 343.75,311.84 334.65,307.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="360.00,310.88 369.10,315.36 360.00,319.84 350.90,315.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<ellipse class="ring" cx="360" cy="310" rx="88" ry="28" transform="rotate(-17 360 310)" fill="none" stroke="#1478a7" stroke-width="3" opacity=".85"/>
+</g><text x="360.00" y="185.00" text-anchor="middle" font-size="47" fill="#0867c5" font-weight="800">179</text>
+<text x="360.00" y="228.00" text-anchor="middle" font-size="23" fill="#102b4b" font-weight="750">MUTANTS</text>
+<text x="360.00" y="467.00" text-anchor="middle" font-size="24" fill="#456180" font-weight="500">format checks</text>
+<ellipse cx="582.0" cy="471.0" rx="86.9" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="491.50,395.00 582.00,437.00 582.00,461.00 491.50,419.00" fill="url(#silver-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="582.00,437.00 672.50,395.00 672.50,419.00 582.00,461.00" fill="url(#silver-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="582.00,353.00 672.50,395.00 582.00,437.00 491.50,395.00" fill="url(#silver-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M491.50 395.00L582.00 353.00L672.50 395.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<g class="float-a">
+<ellipse cx="582.0" cy="403.0" rx="66.7" ry="20" fill="#00112a" opacity=".16"/>
+<polygon points="512.50,292.00 582.00,327.00 582.00,393.00 512.50,358.00" fill="url(#blue-left)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="582.00,327.00 651.50,292.00 651.50,358.00 582.00,393.00" fill="url(#blue-right)" stroke="#bdd0e9" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="582.00,257.00 651.50,292.00 582.00,327.00 512.50,292.00" fill="url(#blue-top)" stroke="#8bbde6" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="shine" d="M512.50 292.00L582.00 257.00L651.50 292.00" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<polygon class="spark" style="animation-delay:-0.00s" points="582.00,262.88 591.10,267.36 582.00,271.84 572.90,267.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="598.25,270.88 607.35,275.36 598.25,279.84 589.15,275.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="614.50,278.88 623.60,283.36 614.50,287.84 605.40,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="630.75,286.88 639.85,291.36 630.75,295.84 621.65,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.23s" points="565.75,270.88 574.85,275.36 565.75,279.84 556.65,275.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="582.00,278.88 591.10,283.36 582.00,287.84 572.90,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="598.25,286.88 607.35,291.36 598.25,295.84 589.15,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="614.50,294.88 623.60,299.36 614.50,303.84 605.40,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.46s" points="549.50,278.88 558.60,283.36 549.50,287.84 540.40,283.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="565.75,286.88 574.85,291.36 565.75,295.84 556.65,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="582.00,294.88 591.10,299.36 582.00,303.84 572.90,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="598.25,302.88 607.35,307.36 598.25,311.84 589.15,307.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.69s" points="533.25,286.88 542.35,291.36 533.25,295.84 524.15,291.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-0.92s" points="549.50,294.88 558.60,299.36 549.50,303.84 540.40,299.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.15s" points="565.75,302.88 574.85,307.36 565.75,311.84 556.65,307.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<polygon class="spark" style="animation-delay:-1.38s" points="582.00,310.88 591.10,315.36 582.00,319.84 572.90,315.36" fill="#dff8ff" stroke="#2787c4" stroke-width=".5"/>
+<ellipse class="ring" cx="582" cy="310" rx="88" ry="28" transform="rotate(-17 582 310)" fill="none" stroke="#1478a7" stroke-width="3" opacity=".85"/>
+</g><text x="582.00" y="185.00" text-anchor="middle" font-size="47" fill="#0867c5" font-weight="800">72</text>
+<text x="582.00" y="228.00" text-anchor="middle" font-size="23" fill="#102b4b" font-weight="750">RAM SAMPLES</text>
+<text x="582.00" y="467.00" text-anchor="middle" font-size="24" fill="#456180" font-weight="500">one host</text>
+<text x="360.00" y="515.00" text-anchor="middle" font-size="24" fill="#456180" font-weight="500">RAM: 8 operations · recordings, not live status</text>
+</g></svg>
