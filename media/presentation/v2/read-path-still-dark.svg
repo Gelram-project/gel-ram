@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="915" viewBox="0 0 720 915" role="img" aria-labelledby="title desc">
+<title id="title">Your file. One exact experiment.</title>
+<desc id="desc">The public literal demonstration takes up to the first 1,024 bytes of a non-empty regular file of at most 64 MiB, puts those bytes in one Q8 record, reconstructs all four views, compares them with the input and rejects a changed-byte copy. Symlinks are refused. It does not measure semantic accuracy or perform knowledge printing.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#51e1c4"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13222d"/><stop offset="1" stop-color="#0b141c"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="913" rx="28" fill="url(#wash)" stroke="#314c5e" stroke-width="2"/><path d="M40 27H94" stroke="#51e1c4" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="66" font-size="26" fill="#b5c7d3" font-weight="600">08 / THE LITERAL EXPERIMENT</text>
+<text x="40" y="122" font-size="40" fill="#f2f8fb" font-weight="750">Your bytes, end to end.</text>
+<rect x="130" y="165" width="460" height="110" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<text x="360" y="210" text-anchor="middle" font-size="30" fill="#f2f8fb" font-weight="700">Your regular file</text>
+<text x="360" y="253" text-anchor="middle" font-size="28" fill="#b5c7d3" font-weight="500">Up to 1,024 bytes</text>
+<path class="flow" d="M360 275V320" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="130" y="327" width="460" height="110" rx="20" fill="#1c3442" stroke="#51e1c4" stroke-width="2"/>
+<text x="360" y="374" text-anchor="middle" font-size="32" fill="#f2f8fb" font-weight="700">One shared Q8 record</text>
+<text x="360" y="415" text-anchor="middle" font-size="28" fill="#b5c7d3" font-weight="500">Keep input for comparison</text>
+<path class="flow" d="M360 437V480H190V515" fill="none" stroke="#51e1c4" stroke-width="3" marker-end="url(#arrow)" />
+<path class="flow" d="M360 480H530V515" fill="none" stroke="#ff9c9f" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="40" y="522" width="300" height="180" rx="20" fill="#13222d" stroke="#51e1c4" stroke-width="2"/>
+<text x="64" y="567" font-size="28" fill="#51e1c4" font-weight="700">RECONSTRUCT</text>
+<text x="64" y="612" font-size="30" fill="#f2f8fb" font-weight="600">All four views</text>
+<text x="64" y="659" font-size="28" fill="#b5c7d3" font-weight="500">Compare every bit</text>
+<rect x="380" y="522" width="300" height="180" rx="20" fill="#13222d" stroke="#ff9c9f" stroke-width="2"/>
+<text x="404" y="567" font-size="28" fill="#ff9c9f" font-weight="700">TAMPER</text>
+<text x="404" y="612" font-size="30" fill="#f2f8fb" font-weight="600">Change one byte</text>
+<text x="404" y="659" font-size="28" fill="#b5c7d3" font-weight="500">Check the refusal</text>
+<text x="360" y="777" text-anchor="middle" font-size="32" fill="#f2f8fb" font-weight="700">Literal bytes, not semantic knowledge.</text>
+<text x="360" y="823" text-anchor="middle" font-size="28" fill="#b5c7d3" font-weight="500">No model or private input is involved.</text>
+<text x="360" y="879" text-anchor="middle" font-size="28" fill="#51e1c4" font-weight="650">v0.9.0 · check the printed result markers</text>
+</svg>

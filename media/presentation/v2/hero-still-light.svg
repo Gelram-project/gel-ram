@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="670" viewBox="0 0 720 670" role="img" aria-labelledby="title desc">
+<title id="title">GEL RAM. Memory, made inspectable.</title>
+<desc id="desc">GEL RAM public memory tools. A 1,152-byte record with four exact views. Rust 1.100.0, 14 local workspace packages. The orbit is an illustration, not a benchmark or a live result.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="668" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="68" font-size="26" fill="#405c6c" font-weight="600">PUBLIC MEMORY TOOLS</text>
+<text x="40" y="144" font-size="66" fill="#122a38" font-weight="800">GEL RAM</text>
+<text x="40" y="196" font-size="34" fill="#405c6c" font-weight="500">Memory, made inspectable.</text>
+<ellipse cx="360" cy="363" rx="223" ry="100" fill="none" stroke="#bdced6" stroke-width="2"/><circle cx="360" cy="350" r="128" fill="none" stroke="#bdced6" stroke-width="2" stroke-dasharray="2 14"/>
+<g class="orbit"><circle cx="360" cy="222" r="7" fill="#007e70"/>
+<circle cx="488" cy="350" r="7" fill="#007e70"/>
+<circle cx="360" cy="478" r="7" fill="#007e70"/>
+<circle cx="232" cy="350" r="7" fill="#007e70"/>
+</g>
+<path d="M360 242L470 298L360 354L250 298Z" fill="#e3eff2" stroke="#007e70" stroke-width="3"/><path d="M250 298L360 354V468L250 411Z" fill="#ffffff" stroke="#007e70" stroke-width="3"/><path d="M360 354L470 298V411L360 468Z" fill="#e3eff2" stroke="#007e70" stroke-width="3"/>
+<path class="spark" d="M274 328l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M274 350l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M274 372l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M274 394l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M297 340l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M297 362l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M297 384l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M297 406l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M320 352l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M320 374l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M320 396l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M320 418l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M343 364l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M343 386l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M343 408l10 5v10l-10-5Z" fill="#007e70"/>
+<path class="spark" d="M343 430l10 5v10l-10-5Z" fill="#007e70"/>
+<text x="360" y="525" text-anchor="middle" font-size="34" fill="#122a38" font-weight="700">One record. Four exact views.</text>
+<text x="360" y="571" text-anchor="middle" font-size="30" fill="#007e70" font-weight="700">1,152 bytes · 14 local packages</text>
+<text x="360" y="628" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Rust 1.100.0 · CPU · offline after setup</text>
+</svg>

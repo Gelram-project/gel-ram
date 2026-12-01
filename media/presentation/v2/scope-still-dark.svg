@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 720 1040" role="img" aria-labelledby="title desc">
+<title id="title">Public, private, not established.</title>
+<desc id="desc">Public: Q8 exact reads, integrity checks, snapshots and public tests. Private: the knowledge-printing and answering build; 9 published commitments do not prove correctness. Goals not established: conversational text AI, hardware-level memory computation, power-cut durability.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#51e1c4"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13222d"/><stop offset="1" stop-color="#0b141c"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="1038" rx="28" fill="url(#wash)" stroke="#314c5e" stroke-width="2"/><path d="M40 27H94" stroke="#51e1c4" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="66" font-size="26" fill="#b5c7d3" font-weight="600">07 / PROJECT BOUNDARY</text>
+<text x="40" y="122" font-size="40" fill="#f2f8fb" font-weight="750">Know what you can check.</text>
+<rect x="40" y="170" width="640" height="244" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<circle class="spark" cx="78" cy="212" r="7" fill="#51e1c4"/>
+<text x="100" y="222" font-size="30" fill="#51e1c4" font-weight="750">PUBLIC</text>
+<text x="64" y="281" font-size="30" fill="#f2f8fb" font-weight="500">Exact records + four views</text>
+<text x="64" y="326" font-size="30" fill="#f2f8fb" font-weight="500">Integrity + restart checks</text>
+<text x="64" y="371" font-size="30" fill="#f2f8fb" font-weight="500">Code and evidence in this repo</text>
+<rect x="40" y="444" width="640" height="244" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<circle class="spark" cx="78" cy="486" r="7" fill="#81c7ff"/>
+<text x="100" y="496" font-size="30" fill="#81c7ff" font-weight="750">PRIVATE</text>
+<text x="64" y="555" font-size="30" fill="#f2f8fb" font-weight="500">Knowledge printing + answering</text>
+<text x="64" y="600" font-size="30" fill="#f2f8fb" font-weight="500">Private build and inputs</text>
+<text x="64" y="645" font-size="30" fill="#f2f8fb" font-weight="500">Commitments are not correctness</text>
+<rect x="40" y="718" width="640" height="244" rx="20" fill="#13222d" stroke="#314c5e" stroke-width="2"/>
+<circle class="spark" cx="78" cy="760" r="7" fill="#ffd17c"/>
+<text x="100" y="770" font-size="30" fill="#ffd17c" font-weight="750">NOT ESTABLISHED</text>
+<text x="64" y="829" font-size="30" fill="#f2f8fb" font-weight="500">Conversational text AI</text>
+<text x="64" y="874" font-size="30" fill="#f2f8fb" font-weight="500">Hardware memory computation</text>
+<text x="64" y="919" font-size="30" fill="#f2f8fb" font-weight="500">Durability after a power cut</text>
+<text x="360" y="1014" text-anchor="middle" font-size="28" fill="#b5c7d3" font-weight="500">9 commitments · private code not included</text>
+</svg>

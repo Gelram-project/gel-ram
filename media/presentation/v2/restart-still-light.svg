@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+<title id="title">When the process stops, check what it confirmed.</title>
+<desc id="desc">Recorded on Linux: 200 process-kill trials, 2,683 confirmed snapshots, 0 confirmed snapshots lost. A process kill is not a power cut; power-cut durability is not established.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="898" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">03 / CRASH EVIDENCE</text>
+<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">Stop. Reopen. Verify.</text>
+<path class="flow" d="M82 219V535" fill="none" stroke="#007e70" stroke-width="3" />
+<circle cx="82" cy="203" r="27" fill="#ffffff" stroke="#116bb0" stroke-width="3"/>
+<text x="82" y="213" text-anchor="middle" font-size="28" fill="#116bb0" font-weight="700">1</text>
+<text x="132" y="199" font-size="30" fill="#116bb0" font-weight="750">WRITE</text>
+<text x="132" y="239" font-size="28" fill="#122a38" font-weight="500">Create the snapshot</text>
+<circle cx="82" cy="315" r="27" fill="#ffffff" stroke="#007e70" stroke-width="3"/>
+<text x="82" y="325" text-anchor="middle" font-size="28" fill="#007e70" font-weight="700">2</text>
+<text x="132" y="311" font-size="30" fill="#007e70" font-weight="750">CONFIRM</text>
+<text x="132" y="351" font-size="28" fill="#122a38" font-weight="500">Record what was acknowledged</text>
+<circle cx="82" cy="427" r="27" fill="#ffffff" stroke="#b92e43" stroke-width="3"/>
+<text x="82" y="437" text-anchor="middle" font-size="28" fill="#b92e43" font-weight="700">3</text>
+<text x="132" y="423" font-size="30" fill="#b92e43" font-weight="750">KILL</text>
+<text x="132" y="463" font-size="28" fill="#122a38" font-weight="500">Stop the writer process</text>
+<circle cx="82" cy="539" r="27" fill="#ffffff" stroke="#007e70" stroke-width="3"/>
+<text x="82" y="549" text-anchor="middle" font-size="28" fill="#007e70" font-weight="700">4</text>
+<text x="132" y="535" font-size="30" fill="#007e70" font-weight="750">REOPEN</text>
+<text x="132" y="575" font-size="28" fill="#122a38" font-weight="500">Check every confirmed record</text>
+<rect x="40" y="655" width="640" height="170" rx="20" fill="#e3eff2" stroke="#bdced6" stroke-width="2"/>
+<text x="64" y="721" font-size="54" fill="#007e70" font-weight="750">0 of 2,683</text>
+<text x="64" y="766" font-size="30" fill="#122a38" font-weight="650">confirmed snapshots lost</text>
+<text x="64" y="805" font-size="28" fill="#405c6c" font-weight="500">200 process-kill trials · one Linux host</text>
+<text x="360" y="870" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="600">Power-cut durability: NOT_ESTABLISHED</text>
+</svg>

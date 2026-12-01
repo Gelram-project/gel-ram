@@ -1349,6 +1349,14 @@ mod tests {
             "the README before the pictures, as it was",
         ),
     ];
+    /// Frozen copies of the presentation before V2. These exact paths retain
+    /// the toolchain they documented; a later pin must not rewrite history.
+    /// The presentation builder verifies their original byte-for-byte hashes.
+    const PRESENTATION_ARCHIVES: &[&str] = &[
+        "README-CLASSIC.md",
+        "README-MULTIMEDIA-CLASSIC.html",
+        "docs/README-PRESENTATION-CLASSIC.md",
+    ];
     /// What installs or selects a toolchain, tells the reader to, or states
     /// the pin. A word without its first letter is found at the start of a
     /// sentence too.
@@ -1405,7 +1413,9 @@ mod tests {
                     assert_eq!(declared, wanted, "{file}");
                 }
             }
-            if RECORDS.iter().any(|(prefix, _)| file.starts_with(prefix)) {
+            if RECORDS.iter().any(|(prefix, _)| file.starts_with(prefix))
+                || PRESENTATION_ARCHIVES.contains(&file)
+            {
                 continue;
             }
             let checkout = "git checkout v";

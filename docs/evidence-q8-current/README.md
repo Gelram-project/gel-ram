@@ -12,8 +12,14 @@ these are the completed final-source measurement runs, not selected fastest tria
 - [Full summary](summary.txt), recomputable with [summarize.rs](summarize.rs).
 - [Source fingerprints](MEASURED-SOURCE-SHA256SUMS.txt).
 
-Build and run the synthetic campaign from the repository root on Linux;
-the output directory must not already exist:
+The retained logs above are the historical 2026-09-11 campaign, with their own
+source fingerprints and Rust 1.85.0 toolchain. They are not measurements of a
+later checkout.
+
+To run a new synthetic campaign on the current checkout, use Linux and the
+toolchain selected by the root `rust-toolchain.toml` (currently Rust 1.100.0).
+Run these commands from the repository root; the output directory must not
+already exist:
 
 ```text
 cargo build --locked --offline --release -p gel-phase-quad --examples
@@ -23,8 +29,9 @@ rustc --edition=2021 docs/evidence-q8-current/summarize.rs -o /tmp/gel-q8-summar
 /tmp/gel-q8-summarize /tmp/gel-q8-new-campaign
 ```
 
-Use the project's pinned Rust 1.85.0 toolchain. An optional third argument to
-the runner is a caller-owned Q8DEMO01 fixture. Without it, external rows are
+Keep the new output separate from the retained logs; these commands do not
+select or rebuild the historical measured source. An optional third argument
+to the runner is a caller-owned Q8DEMO01 fixture. Without it, external rows are
 absent by design: the shipped sample cannot stand in for the private real bank.
 Output fixture files belong outside the checkout and public archive.
 

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800" role="img" aria-labelledby="title desc">
+<title id="title">Timing, with its scope attached.</title>
+<desc id="desc">Historical timing set against v0.6.1 on one machine. 100 of 133 cases were faster beyond their own A/A band in both recorded runs; 33 other cases are not classified as uniformly slower. This is not a prediction of speed on another machine.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif}.flow{stroke-dasharray:8 12;stroke-linecap:round}.mono{font-family:ui-monospace,Consolas,monospace}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#007e70"/></marker><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f2f7f8"/></linearGradient></defs>
+<rect x="1" y="1" width="718" height="798" rx="28" fill="url(#wash)" stroke="#bdced6" stroke-width="2"/><path d="M40 27H94" stroke="#007e70" stroke-width="5" stroke-linecap="round"/>
+<text x="40" y="66" font-size="26" fill="#405c6c" font-weight="600">06 / HISTORICAL TIMINGS</text>
+<text x="40" y="122" font-size="40" fill="#122a38" font-weight="750">Timing, with its scope.</text>
+<text x="40" y="240" font-size="82" fill="#007e70" font-weight="800">100 / 133</text>
+<text x="40" y="295" font-size="34" fill="#122a38" font-weight="700">faster in both runs</text>
+<text x="40" y="339" font-size="28" fill="#405c6c" font-weight="500">Each beyond its own A/A noise band.</text>
+<rect x="40" y="390" width="640" height="48" rx="10" fill="#bdced6"/><rect x="40" y="390" width="481.203" height="48" rx="10" fill="#007e70"/><path class="flow" d="M50 414H511.203" stroke="#ffffff" stroke-width="3"/>
+<text x="40" y="489" font-size="28" fill="#007e70" font-weight="650">100 repeat gains</text>
+<text x="440" y="489" font-size="28" fill="#405c6c" font-weight="600">33 other cases</text>
+<rect x="40" y="540" width="640" height="150" rx="20" fill="#ffffff" stroke="#bdced6" stroke-width="2"/>
+<text x="64" y="591" font-size="30" fill="#122a38" font-weight="700">Baseline: v0.6.1</text>
+<text x="64" y="633" font-size="28" fill="#405c6c" font-weight="500">20 Oct + 4 Nov 2026 · one machine</text>
+<text x="64" y="673" font-size="28" fill="#405c6c" font-weight="500">No promise for different hardware.</text>
+<text x="360" y="751" text-anchor="middle" font-size="28" fill="#405c6c" font-weight="500">Some cases are neutral or regress.</text>
+</svg>
