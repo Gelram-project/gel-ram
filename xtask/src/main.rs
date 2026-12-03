@@ -146,7 +146,7 @@ const REVIEWED_ASSETS: &[(&str, &str)] = &[
     // Exact script-free documentation presentation assets; no HTML/SVG wildcard.
     (
         "README-MULTIMEDIA.html",
-        "75f6e1d0bfd769710abeca1ce8ec7e8c005ce1cc148e42d690df1ac79b6d0dde",
+        "f60f1cc18335655ea271422b001d1d2e164230dd060302b34b27074d38ebf958",
     ),
     (
         "media/presentation/header-light.svg",
@@ -659,19 +659,19 @@ const REVIEWED_ASSETS: &[(&str, &str)] = &[
     ),
     (
         "media/presentation/v2/speed-light.svg",
-        "5abd7d4d4cafbd2e334fe09c3af8b01e00af471385b85a7a8e8676056c1ddd13",
+        "a5839c9f4fea7742310aaa4ea7d20384780d0c628374783fb55b908bf2e8418b",
     ),
     (
         "media/presentation/v2/speed-dark.svg",
-        "2c4bd376025379c779a52bdb51fdb9474aaea644e3d1f51bdeeca7289e63612d",
+        "c0ff55a9c60f3fa7b818186cfde6f955694fc0bbc3022c11df9ad624daaab17c",
     ),
     (
         "media/presentation/v2/speed-still-light.svg",
-        "a9e08328f3107d886494734e289ed61553afdf2b7871aa7eff3f30901e127238",
+        "ef0131053320f37c55a8b00f89c88c8c0841892b3866229528b4e92a819696b3",
     ),
     (
         "media/presentation/v2/speed-still-dark.svg",
-        "122af864ed1cb3c1feeccfb71dcca0aa1b4f5a6b89aac07931ead65d08e29fec",
+        "45bab46c7a355dd7c9cf03a8011255dbd2a48837bbb99c02a37394db498b4893",
     ),
     (
         "media/presentation/v2/scope-light.svg",

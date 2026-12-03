@@ -646,6 +646,15 @@ fn speed(f: &Facts, p: Palette, motion: bool) -> String {
     middle(
         &mut s,
         360.0,
+        133.0,
+        26,
+        p.muted,
+        600,
+        "20 Oct + 4 Nov 2026",
+    );
+    middle(
+        &mut s,
+        360.0,
         194.0,
         66,
         p.blue,

@@ -390,6 +390,28 @@ mod tests {
     use super::*;
 
     #[test]
+    fn every_sentence_the_registry_cites_occurs_once() {
+        // `xtask claims` refuses a cited sentence that occurs twice; an
+        // alternative text that repeats one would fail there, so it fails here first.
+        let claims = fs::read_to_string("xtask/src/claims.rs").unwrap();
+        let fold = |s: &str| s.split_whitespace().collect::<Vec<_>>().join(" ");
+        let readme = fold(&substitute(README, &facts().unwrap(), &goal().unwrap()).unwrap());
+        let mut cited = 0;
+        for entry in claims.split("Citation {").skip(1) {
+            if !entry.contains("file: \"README.md\"") {
+                continue;
+            }
+            let words = entry
+                .split_once("words: \"")
+                .and_then(|(_, rest)| rest.split_once("\",\n"))
+                .map(|(w, _)| w.replace("\\\"", "\""))
+                .unwrap();
+            assert_eq!(readme.matches(&fold(&words)).count(), 1, "{words}");
+            cited += 1;
+        }
+        assert!(cited >= 10, "{cited} cited README sentences found");
+    }
+    #[test]
     fn an_appended_suffix_cannot_pass_full_file_validation() {
         let expected = substitute(README, &facts().unwrap(), &goal().unwrap()).unwrap();
         check_exact("README.md", &expected, &expected).unwrap();
