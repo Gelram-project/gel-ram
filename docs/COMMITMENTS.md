@@ -1,10 +1,11 @@
 # Commitments
 
-A commitment is a SHA-256 published now that fixes the exact contents of a
-directory that is not published. It shows that those contents existed by the
-date of the commit that added the line, and that they cannot be changed later
-without the check failing. It says nothing about what the contents are or
-whether they are correct.
+A commitment publishes a SHA-256 that the author reports as the digest of a
+private directory's manifest. The labels, counts and descriptions of private
+work below are author declarations. The digest alone does not verify the files'
+existence or functionality. It says nothing about what the contents are or
+whether they are correct. Verification requires disclosure of a manifest
+matching the published digest and the corresponding files.
 
 ## How a commitment is made
 
@@ -20,7 +21,7 @@ COMMITMENT files=N links=M dirs=D bytes=B sha256=HEX
 ```
 
 where `HEX` is the SHA-256 of the manifest bytes. Only `HEX` is published here.
-The manifest and the files stay with their owner, who keeps an unchanged copy.
+For later verification, the owner must retain the unchanged manifest and files.
 
 The manifest (`GEL_COMMITMENT_2`) is plain text:
 
@@ -45,17 +46,21 @@ copy that nothing else writes to.
 
 ## How a commitment is checked
 
-When the owner hands over a manifest and the files:
+When the owner discloses a manifest and the files, first compare the manifest's
+SHA-256 with the published HEX, then check the files against that manifest:
 
 ```sh
 sha256sum MANIFEST                      # equals the published HEX
 cargo run --locked --offline -p xtask -- commitment-check MANIFEST DIR
 ```
 
+After the manifest hash has been matched to the published HEX,
 `COMMITMENT_CHECK=PASS sha256=HEX` means that every directory, file and link
 under `DIR`, apart from the recorded exclusions, is exactly as committed, and
-that nothing was added or removed. `COMMITMENT_CHECK=FAIL first=PATH` names the
-first path in byte order that differs, and the command exits with status 2. The
+that nothing was added or removed. These checks compare bytes and directory
+entries; they do not test private functionality or correctness.
+`COMMITMENT_CHECK=FAIL first=PATH` names the first path in byte order that
+differs, and the command exits with status 2. The
 manifest format is simple enough to rebuild with `sha256sum`, `find` and a sort;
 the tests in `xtask/src/commitment.rs` compare with such a manifest.
 

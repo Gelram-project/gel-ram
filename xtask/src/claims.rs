@@ -1015,7 +1015,7 @@ const CITED: &[Citation] = &[
     },
     Citation {
         file: "README.md",
-        words: "the files can be handed over later and checked with `xtask commitment-check`. It shows the files existed and did not change, not that they are correct.",
+        words: "Verification requires a manifest matching the published SHA-256 and its files to pass `xtask commitment-check`. The digest alone does not verify the files' existence, functionality or correctness.",
         rows: &[("commitments-fixed-in-time", "SEPARATE_GATE")],
     },
     Citation {

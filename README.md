@@ -13,7 +13,7 @@
 
 [Run](#check-it-yourself) · [Explore](#explore) · [Watch](#see-it-in-action) · [Docs](#documentation) · [Classic](README-CLASSIC.md) · [HTML](README-MULTIMEDIA.html)
 
-Encoding and answering are private. Animation speed is not measured runtime.
+The author reports private encoding and answering. Animation speed is not measured runtime.
 
 <a id="check-it-yourself"></a>
 
@@ -77,12 +77,14 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
 
 ### Q8
 
+<a href="docs/evidence-q8-current/README.md" aria-label="Open the recorded Q8 evidence">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/q8-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/q8-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/q8-dark.svg">
   <img src="media/presentation/v2/q8-light.svg" width="720" alt="Diagram of the Q8 payload and mask, with four equivalent read views sharing a stored record.">
 </picture>
+</a>
 
 [Still](media/presentation/v2/q8-still-light.svg)
 
@@ -90,12 +92,14 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
 
 ### Read path
 
+<a href="media/gifs/07-literal.txt" aria-label="Open the literal-byte transcript">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/read-path-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/read-path-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/read-path-dark.svg">
   <img src="media/presentation/v2/read-path-light.svg" width="720" alt="The literal example follows a file through one Q8 record, four byte reconstructions and a changed-copy refusal. This is not language generation.">
 </picture>
+</a>
 
 [Still](media/presentation/v2/read-path-still-light.svg)
 
@@ -103,12 +107,14 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
 
 ### Integrity
 
+<a href="media/gifs/05-integrity.txt" aria-label="Open the integrity-rejection transcript">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/integrity-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/integrity-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/integrity-dark.svg">
   <img src="media/presentation/v2/integrity-light.svg" width="720" alt="The SHA-256 computed from the bytes is compared with the retained pin. Matching bytes can be accepted; a changed copy is refused.">
 </picture>
+</a>
 
 [Still](media/presentation/v2/integrity-still-light.svg)
 
@@ -116,12 +122,14 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
 
 ### Restart
 
+<a href="docs/evidence-crash/crash-series-linux.txt" aria-label="Open the recorded process-kill results">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/restart-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/restart-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/restart-dark.svg">
   <img src="media/presentation/v2/restart-light.svg" width="720" alt="Recorded process-kill experiment, separating acknowledged snapshots from unfinished work. Power interruption was not tested.">
 </picture>
+</a>
 
 [Still](media/presentation/v2/restart-still-light.svg)
 
@@ -142,12 +150,14 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
 
 ### Performance
 
+<a href="docs/speed-results/2026-11-04-reruns/README.md" aria-label="Open the recorded speed reruns">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/speed-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/speed-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/speed-dark.svg">
   <img src="media/presentation/v2/speed-light.svg" width="720" alt="Cases faster beyond their own baseline noise bands in both retained runs. Other cases are not all regressions. Measurements came from one host.">
 </picture>
+</a>
 
 [Still](media/presentation/v2/speed-still-light.svg)
 
@@ -172,7 +182,7 @@ The literal input must be a non-empty regular file of at most 64 MiB; symlinks a
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="media/presentation/v2/scope-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="media/presentation/v2/scope-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="media/presentation/v2/scope-dark.svg">
-  <img src="media/presentation/v2/scope-light.svg" width="720" alt="Three boundaries: public verifiable memory tools, private encoding and answering, and the text AI research goal.">
+  <img src="media/presentation/v2/scope-light.svg" width="720" alt="Three boundaries: public verifiable memory tools, author-reported private encoding and answering, and the text AI research goal.">
 </picture>
 
 [Still](media/presentation/v2/scope-still-light.svg)
@@ -259,7 +269,7 @@ Six edited 12-second replays of recorded public-tool runs; the pacing is not exe
 
 **An inspectable memory core in Rust. Store a record once, read it through four exact views, and verify the bytes you get back.**
 
-This public repository contains the memory formats, readers, integrity checks and reproduction tools. Knowledge encoding and the answering build are private. The public command examples use your bytes or synthetic records.
+This public repository contains the memory formats, readers, integrity checks and reproduction tools. The author reports private knowledge encoding and an answering build. The public command examples use your bytes or synthetic records.
 
 *The diagrams illustrate mechanisms. Animation speed is not measured runtime. Reduced-motion preferences select still diagrams; each new diagram also has a direct still-image link.*
 
@@ -278,7 +288,7 @@ The text AI is a goal, not a result ([the goal](docs/GOAL.md)). Hardware-level m
 | Status | What it covers |
 |:---|:---|
 | **You can check it here** | One record read back exactly through four views; a changed byte refused; a killed process losing nothing it confirmed. One command each, [below](#check-it-yourself). |
-| **Private** | The step that prints text into records, and the private build that answers from them; both exist only on the author's machine. [9 published commitments](docs/COMMITMENTS.md) fix the exact contents of private source trees, data sets, a sealed sample and the target Q8 Quad quantizer as of their dates; only their labels say what each holds. |
+| **Private** | The author reports retaining text encoding and an answering build privately. [9 published commitments](docs/COMMITMENTS.md) list digests described by the author as covering private source trees, data sets, a sealed sample and the target Q8 Quad quantizer as of their dates; only their labels say what each holds. The matching manifests and files are not public, so those descriptions and functions are not independently verified here. |
 | **Not established** | The text AI, hardware-level memory computation and power-cut durability of snapshots and of the record history; see the line above. |
 
 </details>
@@ -414,7 +424,7 @@ Each case timed against two copies of the baseline, then once more with no other
 
 <details><summary>Components and changes</summary>
 
-Seven core parts, with the actual Cargo relationships among them. This view is a subset of the 14 local packages, not the full private research system.
+Seven core parts, with the actual Cargo relationships among them. This view is a subset of the 14 local packages. The author reports further private work.
 
 [Still diagram](media/presentation/v2/architecture-still-light.svg)
 
@@ -466,18 +476,18 @@ Seven core parts, with the actual Cargo relationships among them. This view is a
 
 ### Private commitments
 
-Private files, hashed now; checkable once the owner hands them over. A hash shows they did not change, not that they are correct. [Commitments](docs/COMMITMENTS.md)
+Author-reported private files; published SHA-256 commitments await matching manifests and files. [Commitments](docs/COMMITMENTS.md)
 
 <details><summary>What a commitment shows, and what it does not</summary>
 
-A [commitment](docs/COMMITMENTS.md) publishes now the SHA-256 of a manifest of a private directory; the files can be handed over later and checked with `xtask commitment-check`.
-It shows the files existed and did not change, not that they are correct. The author's own measurements are in [measured progress](docs/MEASURED-PROGRESS.md); nobody else has re-run them.
+A [commitment](docs/COMMITMENTS.md) publishes the SHA-256 of an author-reported private manifest.
+Verification requires a manifest matching the published SHA-256 and its files to pass `xtask commitment-check`. The digest alone does not verify the files' existence, functionality or correctness. The author's own measurements are in [measured progress](docs/MEASURED-PROGRESS.md); nobody else has re-run them.
 
 </details>
 
 <details><summary>Detailed visual reference</summary>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="media/presentation/phone/pledges-dark.svg"><source media="(max-width: 600px)" srcset="media/presentation/phone/pledges-light.svg"><source media="(prefers-color-scheme: dark)" srcset="media/presentation/pledges-dark.svg"><img alt="9 commitments, 2026-10-20 to 2026-11-05: each the SHA-256 of a manifest of a private directory, shown by its first 8 hex characters with its directory and file counts. Checkable with xtask commitment-check once the files are handed over; a hash shows they did not change, not that they are correct." src="media/presentation/pledges-light.svg" width="1200"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="media/presentation/phone/pledges-dark.svg"><source media="(max-width: 600px)" srcset="media/presentation/phone/pledges-light.svg"><source media="(prefers-color-scheme: dark)" srcset="media/presentation/pledges-dark.svg"><img alt="9 published commitments, 2026-10-20 to 2026-11-05: author-reported private manifests, displayed by the first 8 hex characters of each SHA-256 with author-supplied directory and file counts. Verification needs matching manifests and files; digests alone do not verify existence, functionality or correctness." src="media/presentation/pledges-light.svg" width="1200"></picture>
 
 </details>
 
@@ -515,7 +525,7 @@ This README adds no rights; the [LICENSE](LICENSE) controls
 
 ### Project and attribution
 
-GEL RAM is an independent hobby and research project by **RR — GEL RAM Project**, developed with AI assistance; this repository is not the complete private research system.
+GEL RAM is an independent hobby and research project by **RR — GEL RAM Project**, developed with AI assistance; the author reports further private work outside this repository.
 Third-party material keeps its own terms: the Rust Book fixture (MIT), the Unicode data files and the tables derived from them (Unicode License v3) and the quoted Wikipedia passages (CC BY-SA 4.0) ([third-party notices](THIRD-PARTY-NOTICES.md)).
 [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [CLA privacy](CLA-PRIVACY.md) · [Media rights](media/RIGHTS.md)
 

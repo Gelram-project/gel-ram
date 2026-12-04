@@ -24,6 +24,7 @@
 <path class="grid" d="M30 506.0H690" stroke="#294d76" opacity=".18"/>
 <text x="38.00" y="61.00" font-size="38" fill="#edf7ff" font-weight="750">Timing, with its scope.</text>
 <text x="40.00" y="99.00" font-size="22" fill="#a5bdd8" font-weight="600">BASELINE v0.6.1 · BOTH RUNS · ONE HOST</text>
+<text x="360.00" y="133.00" text-anchor="middle" font-size="26" fill="#a5bdd8" font-weight="600">20 Oct + 4 Nov 2026</text>
 <text x="360.00" y="194.00" text-anchor="middle" font-size="66" fill="#2197ff" font-weight="800">100 / 133</text>
 <text x="360.00" y="237.00" text-anchor="middle" font-size="27" fill="#edf7ff" font-weight="600">faster beyond their own noise band</text>
 <ellipse cx="360.0" cy="411.0" rx="292.8" ry="20" fill="#00112a" opacity=".16"/>
